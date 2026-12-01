@@ -1,1 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24 días para llegar a ti 🎄</title>
+<style>
+:root {
+  --pink:#f6cbd9;
+  --darkpink:#d986a8;
+  --cream:#fff9ed;
+  --green:#668c70;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:#e6f3e6;color:#57483d;
+  font-family:Georgia,serif;overflow:hidden
+}
+button{
+  cursor:pointer;border:0;border-radius:14px;
+  padding:10px 16px;background:#f7d2df;color:#634454;
+  font-weight:bold;box-shadow:0 3px 0 #d5a9ba
+}
+button:hover{filter:brightness(1.05)}
+#game{
+  position:relative;width:100vw;height:100dvh;
+  overflow:hidden;background:#d9efd9
+}
+#world{
+  position:absolute;width:1100px;height:800px;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  background:
+    radial-gradient(ellipse at center,#d7edcf 0%,#b9dcb5 100%);
+  border:8px solid #f8f0dc;border-radius:30px;
+  box-shadow:0 0 0 5px #b9a68b;
+  overflow:hidden
+}
+#map{
+  position:absolute;width:1100px;height:800px;
+  background:
+    radial-gradient(ellipse,#e8f5df 20%,#d4e9d0 100%);
+}
+.path{
+  position:absolute;background:#e9dfc8;
+  border:4px solid #d3c4a8;border-radius:50px;
+}
+.tree{
+  position:absolute;width:0;height:0;
+  border-left:36px solid transparent;
+  border-right:36px solid transparent;
+  border-bottom:90px solid #668e72;
+  filter:drop-shadow(3px 5px 0 #a6c5a2);
+}
+.tree:after{
+  content:"❄";position:absolute;left:-9px;top:28px;
+  color:white;font-size:23px
+}
+.tree:before{
+  content:"";position:absolute;left:-9px;top:85px;
+  width:18px;height:20px;background:#9a6b4d
+}
+.house{
+  position:absolute;width:120px;height:100px;
+  background:#f8d8c5;border:5px solid #fff7e8;
+  border-radius:12px;box-shadow:0 5px 0 #c3a58a;
+}
+.house:before{
+  content:"";position:absolute;left:-12px;top:-40px;
+  width:0;height:0;border-left:65px solid transparent;
+  border-right:65px solid transparent;border-bottom:45px solid #bb777a;
+}
+.house:after{
+  content:"";position:absolute;bottom:0;left:43px;
+  width:30px;height:48px;background:#a77d66;border-radius:8px 8px 0 0;
+}
+.window{
+  position:absolute;width:24px;height:24px;
+  background:#fff3a5;border:3px solid white;
+  top:25px;left:10px;border-radius:5px
+}
+#snow{
+ position:absolute;inset:0;pointer-events:none;z-index:20;
+}
+#snow i{
+ position:absolute;top:-20px;color:white;
+ animation:fall linear infinite;
+ text-shadow:0 0 4px #fff
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+.gift{
+ position:absolute;width:48px;height:48px;
+ font-size:36px;text-align:center;cursor:pointer;
+ transition:transform .2s;z-index:4;
+ filter:drop-shadow(0 3px 3px #789)
+}
+.gift:hover{transform:scale(1.2)}
+.gift span{
+ display:block;font-size:13px;background:#fff8e9;
+ border-radius:12px;padding:2px;margin-top:-4px
+}
+#player{
+ position:absolute;width:40px;height:54px;z-index:10;
+ transition:left .07s,top .07s;
+}
+.sprite{
+ width:40px;height:54px;position:relative;
+}
+.sprite .hair{
+ position:absolute;top:3px;left:8px;width:24px;height:13px;
+ background:#f4e6a0;border-radius:10px 10px 4px 4px;
+}
+.sprite .face{
+ position:absolute;top:11px;left:9px;width:22px;height:22px;
+ background:#ffe0bd;border-radius:7px;
+}
+.sprite .eye{
+ position:absolute;top:20px;width:4px;height:4px;
+ background:#537a53;border-radius:50%;
+}
+.sprite .eye.left{left:14px}.sprite .eye.right{left:24px}
+.sprite .hat{
+ position:absolute;top:-1px;left:5px;width:29px;height:10px;
+ background:#c84e5c;border-radius:8px;
+}
+.sprite .hat:after{
+ content:"";position:absolute;right:-4px;top:-7px;
+ width:12px;height:12px;background:white;border-radius:50%
+}
+.sprite .body{
+ position:absolute;top:32px;left:7px;width:26px;height:22px;
+ background:#e8a8bd;border-radius:8px 8px 3px 3px;
+}
+.sprite .body:after{
+ content:"";position:absolute;top:0;left:10px;width:6px;height:22px;
+ background:#fff3e9
+}
+#dog{
+ position:absolute;font-size:36px;z-index:9;
+}
+.name{
+ font-size:12px;background:#fff9e8;padding:3px 8px;
+ border-radius:10px;text-align:center;white-space:nowrap;
+ box-shadow:0 2px 4px #aaa
+}
+#avatar{
+ position:absolute;left:650px;top:400px;z-index:10;
+ cursor:pointer;text-align:center
+}
+#avatar .person{
+ width:45px;height:45px;margin:auto;
+ font-size:35px;
+}
+#avatar .name{color:#ac597b}
+#talk{
+ position:absolute;top:-30px;left:50%;
+ transform:translateX(-50%);white-space:nowrap;
+}
+#hud{
+ position:absolute;top:10px;left:10px;right:10px;
+ z-index:30;display:flex;justify-content:space-between;
+ gap:10px;pointer-events:none
+}
+#hud>*{pointer-events:auto}
+#title{
+ background:#fff9eb;padding:10px 15px;border-radius:15px;
+ box-shadow:0 3px 5px #b5c7ad
+}
+#editorBtn{background:#fff0f6}
+#dialog{
+ display:none;position:absolute;z-index:50;
+ left:50%;top:50%;transform:translate(-50%,-50%);
+ width:min(90%,500px);max-height:85vh;overflow:auto;
+ background:#fff9ed;border:5px solid #f1c9d6;
+ border-radius:25px;padding:25px;box-shadow:0 10px 50px #888;
+ text-align:center;
+}
+#dialog h2{color:#b66e8b}
+#dialog img{max-width:100%;border-radius:15px}
+#dialog a{color:#b66e8b}
+#dialog textarea,#dialog input,#dialog select{
+ width:100%;padding:10px;margin:5px 0;
+ border-radius:10px;border:1px solid #ddbdc8;
+ font-family:inherit
+}
+#dialog textarea{min-height:100px}
+#dialog .close{float:right}
+#controls{
+ position:absolute;bottom:15px;left:15px;z-index:30;
+ display:grid;grid-template-columns:45px 45px 45px;
+ grid-template-rows:45px 45px 45px;gap:4px;
+}
+#controls button{padding:5px;opacity:.85}
+#controls .up{grid-column:2}
+#controls .left{grid-column:1;grid-row:2}
+#controls .down{grid-column:2;grid-row:2}
+#controls .right{grid-column:3;grid-row:2}
+#hint{
+ position:absolute;bottom:20px;right:15px;
+ background:#fff9eb;border-radius:15px;padding:10px;
+ z-index:30;font-size:13px
+}
+#editor{
+ display:none;position:absolute;z-index:60;inset:0;
+ background:#fff9ed;overflow:auto;padding:20px;
+}
+#editor h1{color:#b66e8b}
+.dayedit{
+ border:2px solid #efcbd8;border-radius:18px;
+ padding:15px;margin:15px 0;background:white
+}
+@media(max-width:600px){
+ #world{transform:translate(-50%,-50%) scale(.65);transform-origin:center}
+ #hint{font-size:11px;max-width:150px}
+ #hud{font-size:12px}
+}
+</style>
+</head>
+<body>
 
+<div id="game">
+ <div id="world">
+  <div id="map">
+
+   <div class="path" style="left:400px;top:180px;width:250px;height:80px"></div>
+   <div class="path" style="left:450px;top:220px;width:90px;height:350px"></div>
+   <div class="path" style="left:200px;top:450px;width:500px;height:80px"></div>
+
+   <div class="house" style="left:90px;top:120px">
+    <div class="window"></div>
+   </div>
+   <div class="house" style="left:850px;top:150px;background:#cde3dc">
+    <div class="window" style="left:80px"></div>
+   </div>
+   <div class="house" style="left:130px;top:590px;background:#e5c9e8">
+    <div class="window"></div>
+   </div>
+   <div class="house" style="left:850px;top:580px;background:#f5e4b4">
+    <div class="window" style="left:80px"></div>
+   </div>
+
+   <div class="tree" style="left:260px;top:110px"></div>
+   <div class="tree" style="left:320px;top:170px"></div>
+   <div class="tree" style="left:760px;top:110px"></div>
+   <div class="tree" style="left:800px;top:300px"></div>
+   <div class="tree" style="left:270px;top:610px"></div>
+   <div class="tree" style="left:730px;top:650px"></div>
+   <div class="tree" style="left:100px;top:350px"></div>
+   <div class="tree" style="left:950px;top:400px"></div>
+
+   <div id="gifts"></div>
+
+   <div id="avatar">
+    <div id="talk"><button onclick="talk()">Hablar ♡</button></div>
+    <div class="person">👧🏻</div>
+    <div class="name">Gaby</div>
+   </div>
+
+   <div id="dog" style="left:700px;top:430px">
+    <div style="text-align:center">🐕</div>
+    <div class="name">Chocorramo</div>
+   </div>
+
+   <div id="player" style="left:500px;top:500px">
+    <div class="sprite">
+     <div class="hat"></div>
+     <div class="hair"></div>
+     <div class="face"></div>
+     <div class="eye left"></div>
+     <div class="eye right"></div>
+     <div class="body"></div>
+    </div>
+   </div>
+
+  </div>
+ </div>
+
+ <div id="snow"></div>
+
+ <div id="hud">
+  <div id="title">🎄 24 días para llegar a ti ♡</div>
+  <button id="editorBtn" onclick="openEditor()">✏️ Editor</button>
+ </div>
+
+ <div id="controls">
+  <button class="up" onpointerdown="move(0,-1)">⬆️</button>
+  <button class="left" onpointerdown="move(-1,0)">⬅️</button>
+  <button class="down" onpointerdown="move(0,1)">⬇️</button>
+  <button class="right" onpointerdown="move(1,0)">➡️</button>
+ </div>
+
+ <div id="hint">Camina con WASD o las flechas ♡<br>Acércate a los regalos para abrirlos.</div>
+
+ <div id="dialog">
+  <button class="close" onclick="closeDialog()">✖</button>
+  <div id="dialogContent"></div>
+ </div>
+
+ <div id="editor">
+  <button style="float:right" onclick="closeEditor()">Salir del editor</button>
+  <h1>🎄 Editor del calendario</h1>
+  <p>Modifica los regalos, cartas, fotos, retos y enlaces.</p>
+  <label>Mensaje inicial de Gaby:</label>
+  <textarea id="introEdit"></textarea>
+  <button onclick="saveIntro()">Guardar bienvenida</button>
+  <div id="dayEditors"></div>
+  <hr>
+  <button onclick="exportData()">📦 Exportar respaldo</button>
+  <input type="file" id="importFile" accept=".json" onchange="importData(event)">
+  <button onclick="resetData()">Restablecer</button>
+ </div>
+</div>
+
+<script>
+const giftColors=[
+ "🎁","🎀","🎁","🎄","🎁","💝","🎁","🎀",
+ "🎁","💝","🎁","🎀","🎁","🎄","🎁","💝",
+ "🎁","🎀","🎁","💝","🎁","🎀","🎁","💝"
+];
+
+const defaultData={
+ intro:"¡Hola, mi amor! ♡ Bienvenido a este pequeño mundo que preparé para ti. Hay 24 regalitos y cada uno guarda algo especial. Espero que disfrutes este viaje. Te amo.",
+ days:Array.from({length:24},(_,i)=>({
+  title:"Día "+(i+1),
+  type:"Carta",
+  content:"Aquí va tu sorpresa ♡",
+  image:"",
+  link:"",
+  color:giftColors[i]
+ }))
+};
+
+let data=loadData();
+function loadData(){
+ try{
+  return JSON.parse(localStorage.getItem("adventGame"))||structuredClone(defaultData);
+ }catch(e){return structuredClone(defaultData)}
+}
+function saveData(){
+ localStorage.setItem("adventGame",JSON.stringify(data));
+}
+function createSnow(){
+ const snow=document.getElementById("snow");
+ for(let i=0;i<100;i++){
+  let f=document.createElement("i");
+  f.innerHTML="❄";
+  f.style.left=Math.random()*100+"%";
+  f.style.fontSize=(5+Math.random()*14)+"px";
+  f.style.animationDuration=(4+Math.random()*8)+"s";
+  f.style.animationDelay=(-Math.random()*10)+"s";
+  snow.appendChild(f);
+ }
+}
+createSnow();
+
+const giftsEl=document.getElementById("gifts");
+const positions=[
+ [500,100],[570,120],[650,160],[720,210],
+ [700,280],[600,300],[500,330],[400,300],
+ [320,350],[200,300],[180,430],[300,480],
+ [400,550],[500,600],[600,550],[700,480],
+ [780,430],[850,350],[900,250],[900,500],
+ [800,600],[650,680],[450,700],[250,700]
+];
+
+function createGifts(){
+ giftsEl.innerHTML="";
+ data.days.forEach((d,i)=>{
+  const g=document.createElement("div");
+  g.className="gift";
+  g.style.left=positions[i][0]+"px";
+  g.style.top=positions[i][1]+"px";
+  g.innerHTML=d.color+"<span>"+(i+1)+"</span>";
+  g.onclick=()=>openGift(i);
+  giftsEl.appendChild(g);
+ });
+}
+createGifts();
+
+let playerX=500,playerY=500;
+const player=document.getElementById("player");
+function move(dx,dy){
+ playerX=Math.max(20,Math.min(1040,playerX+dx*18));
+ playerY=Math.max(20,Math.min(740,playerY+dy*18));
+ player.style.left=playerX+"px";
+ player.style.top=playerY+"px";
+ checkNear();
+}
+window.addEventListener("keydown",e=>{
+ const k=e.key.toLowerCase();
+ if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
+ if(k==="arrowup"||k==="w")move(0,-1);
+ if(k==="arrowdown"||k==="s")move(0,1);
+ if(k==="arrowleft"||k==="a")move(-1,0);
+ if(k==="arrowright"||k==="d")move(1,0);
+ if(k==="e")checkNear(true);
+});
+
+function checkNear(interact=false){
+ let nearest=-1,dist=Infinity;
+ positions.forEach((p,i)=>{
+  let d=Math.hypot(playerX-p[0],playerY-p[1]);
+  if(d<dist){dist=d;nearest=i}
+ });
+ if(dist<75){
+  if(interact)openGift(nearest);
+ }
+}
+
+function talk(){
+ showDialog("<h2>♡ Gaby ♡</h2><p>"+data.intro+"</p><button onclick='closeDialog()'>Comenzar ♡</button>");
+}
+function openGift(i){
+ const d=data.days[i];
+ let content="<h2>"+d.title+"</h2>";
+ content+="<p><b>"+d.type+"</b></p>";
+ content+="<p>"+escapeHTML(d.content).replace(/\n/g,"<br>")+"</p>";
+ if(d.image)content+="<img src='"+safeURL(d.image)+"' alt='Foto'>";
+ if(d.link)content+="<p><a href='"+safeURL(d.link)+"' target='_blank' rel='noopener'>Abrir regalo ♡</a></p>";
+ content+="<button onclick='closeDialog()'>Cerrar ♡</button>";
+ showDialog(content);
+}
+function showDialog(html){
+ document.getElementById("dialogContent").innerHTML=html;
+ document.getElementById("dialog").style.display="block";
+}
+function closeDialog(){
+ document.getElementById("dialog").style.display="none";
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,m=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
+ }[m]));
+}
+function safeURL(s){
+ return escapeHTML(s);
+}
+
+function openEditor(){
+ document.getElementById("editor").style.display="block";
+ document.getElementById("introEdit").value=data.intro;
+ const ed=document.getElementById("dayEditors");
+ ed.innerHTML="";
+ data.days.forEach((d,i)=>{
+  ed.innerHTML+=`
+  <div class="dayedit">
+   <h3>🎁 Día ${i+1}</h3>
+   <label>Título:</label>
+   <input id="title${i}" value="${escapeHTML(d.title)}">
+   <label>Tipo:</label>
+   <select id="type${i}">
+    ${["Carta","Reto","Cupón","Foto","Audio","Juego","Enlace","Sorpresa"].map(t=>
+     `<option ${d.type===t?"selected":""}>${t}</option>`).join("")}
+   </select>
+   <label>Contenido:</label>
+   <textarea id="content${i}">${escapeHTML(d.content)}</textarea>
+   <label>URL de fotografía (opcional):</label>
+   <input id="image${i}" value="${escapeHTML(d.image)}">
+   <label>Enlace (opcional):</label>
+   <input id="link${i}" value="${escapeHTML(d.link)}">
+   <label>Color del regalo:</label>
+   <input id="color${i}" value="${escapeHTML(d.color)}">
+   <button onclick="saveDay(${i})">Guardar día ${i+1}</button>
+  </div>`;
+ });
+}
+function saveDay(i){
+ data.days[i].title=document.getElementById("title"+i).value;
+ data.days[i].type=document.getElementById("type"+i).value;
+ data.days[i].content=document.getElementById("content"+i).value;
+ data.days[i].image=document.getElementById("image"+i).value;
+ data.days[i].link=document.getElementById("link"+i).value;
+ data.days[i].color=document.getElementById("color"+i).value;
+ saveData();createGifts();
+ alert("¡Día guardado! ♡");
+}
+function saveIntro(){
+ data.intro=document.getElementById("introEdit").value;
+ saveData();alert("¡Bienvenida guardada! ♡");
+}
+function closeEditor(){
+ document.getElementById("editor").style.display="none";
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="calendario-romantico.json";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+function importData(e){
+ const file=e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+ try{
+  data=JSON.parse(reader.result);
+  saveData();createGifts();openEditor();
+  alert("¡Respaldo cargado!");
+ }catch(err){alert("Archivo inválido")}
+ };
+ reader.readAsText(file);
+}
+function resetData(){
+ if(confirm("¿Restablecer los contenidos?")){
+  data=structuredClone(defaultData);
+  saveData();createGifts();openEditor();
+ }
+}
+</script>
+</body>
+</html>
