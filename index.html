@@ -267,6 +267,9 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
  width:96px;height:96px;object-fit:cover;
  border:2px solid #5b473b;border-radius:8px;margin:6px 0;display:block
 }
+.tool-row{
+ display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px
+}
 </style>
 </head>
 <body>
@@ -365,7 +368,21 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
  <div id="editor">
   <button style="float:right" onclick="closeEditor()">Salir del editor</button>
   <h1>🎄 Editor del calendario</h1>
-  <p>Personaliza cada día con su tipo, carta, foto, reto, cupón y la canción que los representa.</p>
+  <p>Recupera tu JSON, guarda cambios y genera un archivo listo para GitHub y que tu novio lo vea.</p>
+
+  <div class="dayedit">
+   <h3>📂 Subir JSON y publicar para tu novio</h3>
+   <p style="font-size:13px;margin:4px 0 10px 0">
+    1) Sube tu archivo <b>.json</b> para cargar tus cartas.<br>
+    2) Usa <b>Descargar index.html listo</b> para subirlo a GitHub y que él vea todo actualizado.
+   </p>
+   <div class="tool-row">
+    <button onclick="document.getElementById('jsonUploadBtn').click()">📥 Subir JSON</button>
+    <input type="file" id="jsonUploadBtn" accept=".json,application/json" style="display:none" onchange="importData(event)">
+    <button onclick="exportData()">📦 Descargar respaldo JSON</button>
+    <button onclick="downloadStandaloneHTML()">🚀 Descargar index.html listo</button>
+   </div>
+  </div>
 
   <div class="dayedit">
    <h3>🎵 Música ambiental del juego</h3>
@@ -381,13 +398,15 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
 
   <div id="dayEditors"></div>
   <hr>
-  <button onclick="exportData()">📦 Exportar respaldo</button>
-  <input type="file" id="importFile" accept=".json" onchange="importData(event)">
   <button onclick="resetData()">Restablecer todo</button>
  </div>
 </div>
 
 <audio id="bgMusic" loop src="https://cdn.pixabay.com/download/audio/2022/11/22/audio_feb3763eb8.mp3?filename=christmas-background-music-127390.mp3"></audio>
+
+<script id="embedded-data-script">
+/*__EMBEDDED_DATA__*/
+</script>
 
 <script>
 function paintSprite(canvasId, px, rects){
@@ -472,18 +491,20 @@ paintSprite("gabyCanvas", 3, [
 ]);
 
 const defaultData={
- fetch('./calendario-romantico 3.json')
-  .then(res => res.json())
-  .then(data => {
-    // Aquí ya tienes los datos cargados sin pegar nada gigante
-    console.log(data);
-  })
-  .catch(err => console.error('Error cargando el JSON:', err));
-
+ music:"",
+ intro:"¡Hola, mi amor! ♡ Bienvenido a este rinconcito cozy que preparé para ti. Camina cerca de cada regalito y presiona [E] para descubrir lo que guarda.",
+ days:Array.from({length:24},(_,i)=>({
+  title:"Día "+(i+1),
+  type:"Carta",
+  letter:"Aquí va tu cartita del día "+(i+1)+" ♡",
+  photo:"",
+  challenge:"",
+  coupon:"",
+  song:"",
+  link:""
  }))
 };
 
-let data=loadData();
 function migrateDay(d,i){
  return {
   title:d.title||("Día "+(i+1)),
@@ -496,19 +517,38 @@ function migrateDay(d,i){
   link:d.link||""
  };
 }
+
+function normalizeData(parsed){
+ if(!parsed || typeof parsed !== "object") return structuredClone(defaultData);
+ const srcDays = Array.isArray(parsed.days) ? parsed.days : [];
+ return {
+  music: parsed.music || "",
+  intro: parsed.intro || defaultData.intro,
+  days: Array.from({length:24},(_,i)=>migrateDay(srcDays[i]||{},i))
+ };
+}
+
 function loadData(){
  try{
-  const parsed=JSON.parse(localStorage.getItem("adventGame"));
-  if(!parsed)return structuredClone(defaultData);
-  return {
-   music:parsed.music||"",
-   intro:parsed.intro||defaultData.intro,
-   days:Array.from({length:24},(_,i)=>migrateDay((parsed.days&&parsed.days[i])||{},i))
-  };
- }catch(e){return structuredClone(defaultData)}
+  if(window.PRELOADED_ADVENT_DATA){
+   return normalizeData(window.PRELOADED_ADVENT_DATA);
+  }
+  const raw = localStorage.getItem("adventGame");
+  if(!raw) return structuredClone(defaultData);
+  return normalizeData(JSON.parse(raw));
+ }catch(e){
+  return structuredClone(defaultData);
+ }
 }
+
+let data = loadData();
+
 function saveData(){
- localStorage.setItem("adventGame",JSON.stringify(data));
+ try{
+  localStorage.setItem("adventGame",JSON.stringify(data));
+ }catch(e){
+  alert("Aviso: tus cambios están activos en esta sesión; si subiste fotos muy pesadas, te recomiendo descargar 'index.html listo' directamente.");
+ }
 }
 
 const bgMusic=document.getElementById("bgMusic");
@@ -871,23 +911,40 @@ function importData(e){
  reader.onload=()=>{
   try{
    const parsed=JSON.parse(reader.result);
-   data={
-    music:parsed.music||"",
-    intro:parsed.intro||defaultData.intro,
-    days:Array.from({length:24},(_,i)=>migrateDay((parsed.days&&parsed.days[i])||{},i))
-   };
+   data=normalizeData(parsed);
    saveData();
    createGifts();
    openEditor();
    if(data.music) bgMusic.src=data.music;
-   alert("¡Respaldo cargado! ♡");
-  }catch(err){alert("Archivo inválido")}
+   alert("¡JSON cargado y recuperado! ♡");
+  }catch(err){
+   alert("Ese archivo no es un JSON válido.");
+  }
  };
  reader.readAsText(file);
+ e.target.value="";
+}
+
+function downloadStandaloneHTML(){
+ const serialized = JSON.stringify(data).replace(/<\//g, "<\\/");
+ let fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+ const marker = "/*__EMBEDDED_DATA__*/";
+ const injected = "window.PRELOADED_ADVENT_DATA = " + serialized + ";";
+ if(fullHTML.includes(marker)){
+  fullHTML = fullHTML.replace(marker, injected);
+ }
+ const blob = new Blob([fullHTML], {type:"text/html;charset=utf-8"});
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = "index.html";
+ a.click();
+ URL.revokeObjectURL(a.href);
+ alert("¡Listo! Se descargó index.html con tus cartas incluidas para subir a GitHub. ♡");
 }
 
 function resetData(){
  if(confirm("¿Restablecer todo el contenido?")){
+  window.PRELOADED_ADVENT_DATA = null;
   data=structuredClone(defaultData);
   saveData();
   createGifts();
