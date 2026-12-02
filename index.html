@@ -472,17 +472,14 @@ paintSprite("gabyCanvas", 3, [
 ]);
 
 const defaultData={
- music:"",
- intro:"¡Hola, mi amor! ♡ Bienvenido a este rinconcito cozy que preparé para ti. Camina cerca de cada regalito y presiona [E] para descubrir lo que guarda.",
- days:Array.from({length:24},(_,i)=>({
-  title:"Día "+(i+1),
-  type:"Carta",
-  letter:"Aquí va tu cartita del día "+(i+1)+" ♡",
-  photo:"",
-  challenge:"",
-  coupon:"",
-  song:"",
-  link:""
+ fetch('./calendario-romantico 3.json')
+  .then(res => res.json())
+  .then(data => {
+    // Aquí ya tienes los datos cargados sin pegar nada gigante
+    console.log(data);
+  })
+  .catch(err => console.error('Error cargando el JSON:', err));
+
  }))
 };
 
