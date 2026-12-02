@@ -490,19 +490,234 @@ paintSprite("gabyCanvas", 3, [
  [10,21,2,2,"#d95f87"]
 ]);
 
-const defaultData={
- music:"",
- intro:"¡Hola, mi amor! ♡ Bienvenido a este rinconcito cozy que preparé para ti. Camina cerca de cada regalito y presiona [E] para descubrir lo que guarda.",
- days:Array.from({length:24},(_,i)=>({
-  title:"Día "+(i+1),
-  type:"Carta",
-  letter:"Aquí va tu cartita del día "+(i+1)+" ♡",
-  photo:"",
-  challenge:"",
-  coupon:"",
-  song:"",
-  link:""
- }))
+const defaultData = {
+  music: "",
+  intro: "¡Hola, mi amor! ♡ Bienvenido a este rinconcito cozy que preparé para ti. Camina cerca de cada regalito y presiona [E] para descubrir lo que guarda.",
+  days: [
+    {
+      title: "Día 1 🎄",
+      type: "Carta",
+      letter: "FELIZ INCIO DEL 2 MES MÁS HERMOSO\n(El primero es obviamente septiembre ✌🏻)\nEstoy muy emocionada de que vayamos a pasar nuestra primera navidad juntos, como noviecitos, te amo demasiado mi cuchurrumi 💞",
+      photo: "",
+      challenge: "Mandame tu foto favorita mia y explica el porque 🤭",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 2 🍫",
+      type: "Carta",
+      letter: "Recordar el momento cuando nos enamoramos uno del otro hace que me invada un sentimiento de ternura 🥹 no se como explicarlo correctamente, fue perfecto en lo que cabe, nada mejor que mirarte a los ojos y saber que había caído profundamente enamorada de ti, sin imaginarme que ese sentimiento nunca iba desaparecer sino que crecería cada día más. 💞",
+      photo: "",
+      challenge: "Que momento es este?\n             -👩🏻‍❤️‍💋‍👨🏼📸🙊😔-",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 3 💛",
+      type: "Carta",
+      letter: "omgg! Día 3 yaaa, mañana me graduó amorrr que nervios 😿\nPara hoy quierooo quee juguemos minecraft, extraño nuestro mundo y que me traigas las flores y todos los caprichos que quería 🥹, cumpliendo mis caprichos hasta en un juego, te amooo por eso eres el mejorrr por soportar a esta bestia😇",
+      photo: "",
+      challenge: "",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 4 🧚🏻‍♀️",
+      type: "Carta",
+      letter: "Para serte sincera cada vez que escucho tu risa la sonrisa se me sale sola, es como dicen que “nacen mil haditas” JAJA así me siento, es lo que quiero escuchar a mi lado para toda la vida. Aparte no es solo el sonido de tu risa, es esa manera en particular de como te ríes, como aveces te tapas la boca como un niño chiquito y como tus ojitos se achinan. Te amo, quiero siempre verte sonreír y reír conmigo. 💞",
+      photo: "",
+      challenge: "hoy quiero que escribas una carta sobre como te han parecido estos días de mini sorpresas, y quiero que escribas una a futuro de como crees que serán las próximas! Te amo recuerda esto❤️",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 5 📝",
+      type: "Carta",
+      letter: "Quienes cumplen 7 meses en 5 días???????? NOSOTROSSSSSSSS \nComo pasa el tiempo no? Parece que fue ayer que nos estábamos dando el feliz año luego de no hablar por muchísimo tiempo, nos dimos cuenta que la conexión nunca se había perdido, que al final estábamos destinados a intentarlo otra vez. 💞",
+      photo: "",
+      challenge: "contarme una vez más porque te enamoraste de mi y porque decidiste volver a darnos una oportunidad 📝",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 6 🌎",
+      type: "Carta",
+      letter: "Un día como hoy hacee 3 meses (tuve que contar mirando el calendario) cumplioo mi bebe hermoso, primer cumpleaños que te celebro, ese día estaba muy nerviosa preparando tu regalo y quería que todo estuviera perfecto. Tal vez no puedo darte el mundo pero que sepas que tu eres mi mundo entero 🌎💞",
+      photo: "",
+      challenge: "",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 7 🍀",
+      type: "Carta",
+      letter: "Se dice que el 7 es el número de la suerte. \nDicen que porque es el número de la perfección, los 7 días de la semana, los 7 colores del arcoíris, los 7 pecados, los 7 enanos, y en la lotería y en los casinos todo el mundo lo busca. Pero la verdad yo no necesito depender de ningún número ni buscar suerte en nada más, ya que te tengo a ti que eres mi sueño hecho realidad 💚",
+      photo: "",
+      challenge: "busca alguna pagina que puedas tirar un dado, y dependiendo el número que te salga te contare una historia 🙊",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 8 🎵",
+      type: "Música",
+      letter: "Siento que el amor esta conectado profundamente con la música, sonidos que te hacen sentir tanto, siento que es igual que una mirada, no dices nada pero comprendes todo. Eres esa melodía que no sale de mi cabeza desde hace 3 años.💫",
+      photo: "",
+      challenge: "busca la siguiente canción (un pequeño mensaje hay aquí para ti)\nLetter home: Childish Gambino minuto 0:51 💞",
+      coupon: "",
+      song: "Letter home - Childish Gambino (minuto 0:51)",
+      link: ""
+    },
+    {
+      title: "Día 9 🍔",
+      type: "Cupón",
+      letter: "Hay muchísimos personajes a los que siento que nos parecemos pero hoy escogeré a mavis y jhonny, quizás sea porque siento que nosotros también tuvimos “nuestro bello click” 👩🏻‍❤️‍💋‍👨🏼",
+      photo: "",
+      challenge: "",
+      coupon: "valido para reclamar un una hamburguesita 🍔 susi o ambugesa? 🙊",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 10 🐥",
+      type: "Enlace",
+      letter: "Felices 7 meses amor miooooo!! 🎉\nGracias por llegar a mi vida, eres todo lo que siempre soñé, se que siempre te lo digo pero es que es verdaaaaaad, cuando estaba de moda manifestar recuerdo describir que quería un novio como tu, al final esas cosas tontas de tiktok tal vez si funcionen🙊.\nte amo con mi vida entera, cada día estoy más enamorada de ti, se que muchas veces peleamos por estupideces pero ninguna pelea podría hacerme dudar de el amor que siento por ti y las ganas de estar contigo hasta el final de mis días.",
+      photo: "",
+      challenge: "",
+      coupon: "",
+      song: "",
+      link: "https://open.spotify.com/playlist/6LdbrsWCejQCYO1By64Xz2?si=S3HpisnNTZG6hfrgrgQzxA&utm_source=copy-link&pi=-854sIRmRVKj-&pt=52c649df380190e42fc94438c4f6d6b6"
+    },
+    {
+      title: "Día 11 💋",
+      type: "Carta",
+      letter: "La verdad es que desde aquella vez que decidimos que nuestro sueño sería nuestra canción no la dejo de escuchar a cada lado que voy, es como si me persiguiera. Siempre en algún lado esta sonando o justo la ponen cuando voy pasando, se me hace muy simbólico ya que es algo que solo nosotros entendemos💞",
+      photo: "",
+      challenge: "",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 12",
+      type: "Juego",
+      letter: "Vamos a ver cuanto conoces de miiii y nuestra relación 🫣\n\n-Kahoot🤯-",
+      photo: "",
+      challenge: "",
+      coupon: "",
+      song: "",
+      link: "https://create.kahoot.it/share/que-tanto-sabes-sobre-nosotros/844b75c0-fbf6-447c-9829-5e0fefec8a22"
+    },
+    {
+      title: "Dia 13: hoy es algo diferente",
+      type: "Cupón",
+      letter: "",
+      photo: "",
+      challenge: "",
+      coupon: "para recibir un regalo\nLa foto para nada es una pista✌🏻",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Dia 14 🍓",
+      type: "Carta",
+      letter: "En que piensas cuando te digo que te amo? Yo pienso en todos esos momentos que hemos compartido juntos, en como nos conocimos y lo que somos al día de hoy, como a pesar de las diferencias que podamos tener buscamos la manera de entendernos, en como hemos crecido juntos y quiero seguir haciéndolo, aprendiendo a ser cada día mejor.🥹",
+      photo: "",
+      challenge: "vamos a escribir un parrafo describiéndonos a nosotros mismos y otro describiéndonos los unos a los otros, esto para ver que tan diferente es nuestra perspectiva 💞",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 15 💌",
+      type: "Enlace",
+      letter: "Hoy he preparado una cartita virtual para ti 🫣 \nAbrelaa💌",
+      photo: "",
+      challenge: "",
+      coupon: "",
+      song: "",
+      link: "https://gifft.me/es/o/l/99r85yxqomcwqmujrt713hss"
+    },
+    {
+      title: "Día 16 ☀️",
+      type: "Juego",
+      letter: "Hoy 16 de diciembre vas a jugar el Wordle del día 👀. Tienes que adivinar la palabra de hoy: si lo logras, tu hermosa novia (o sea yo) te deberá regalar un postre. Si te rindes o no lo logras, te toca regalarme unos nanoss 🙈. Suerte mi bebé 💝",
+      photo: "",
+      challenge: "",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 17 🙉",
+      type: "Enlace",
+      letter: "Hoy quise probar algo diferente, espero lo disfrutes tanto como yo haciendolo 💞",
+      photo: "",
+      challenge: "",
+      coupon: "",
+      song: "",
+      link: "https://littlevoicenote.com/m/b896a7ef"
+    },
+    {
+      title: "Dia 18 🥝",
+      type: "Carta",
+      letter: "Hola mi amorcito precioso amor de mivida mi niño lindo mi corazón de melocotón!\nRecuerdas la carta que te mande a hacer el 4 de diciembre? es momento de que la vuelvas a leer, quiero que ahora compares lo que creías que iban a ser estos días con lo que realmente fueron, y escribas tu nuevo punto de vista, compártelo conmigo te amoo 💝",
+      photo: "",
+      challenge: "",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 19 🎉",
+      type: "Carta",
+      letter: "Feliz día 19 mi bebé ya cada vez me quedo sin más creatividad. \nAprovecho para recordarte lo mucho que te amo, quien sabe de pronto hoy peleamos o no jeje, que sepas que siempre te amo, espero nunca hayas dudado del amor que te tengo porque es demasiado, cada día lo que siento por ti es más fuerte! 💞 eres todo lo que esta bien en este mundo. Te amo gracias por llegar a mi.",
+      photo: "",
+      challenge: "juguemoss algoo!! Escoge tu",
+      coupon: "",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 20🍿",
+      type: "Cupón",
+      letter: "Holaaaa mi amorrrrrr que te parece que para celebrar que faltan 4 días para finalizar este cursi calendario vemos alguna película juntos! \nDescarga rave que hoy tenemos una cita virtual! 👩🏻‍❤️‍💋‍👨🏼",
+      photo: "",
+      challenge: "",
+      coupon: "te invito a cine 🫣‼️",
+      song: "",
+      link: ""
+    },
+    {
+      title: "Día 21 💐",
+      type: "Enlace",
+      letter: "Que sepas que disfruto mucho meterme a galería y ver las hermosas flores que me regalaste el día de mi cumpleaños me hiciste la niña más feliz del mundo, gracias por tanto 💞",
+      photo: "",
+      challenge: "",
+      coupon: "",
+      song: "",
+      link: "https://digibouquet.app/b/bouquet-mx4274la-9a3562"
+    },
+    ...Array.from({ length: 3 }, (_, idx) => {
+      const i = idx + 21;
+      return {
+        title: "Día " + (i + 1),
+        type: "Carta",
+        letter: "Aquí va tu cartita del día " + (i + 1) + " ♡",
+        photo: "",
+        challenge: "",
+        coupon: "",
+        song: "",
+        link: ""
+      };
+    })
+  ]
 };
 
 function migrateDay(d,i){
@@ -533,9 +748,7 @@ function loadData(){
   if(window.PRELOADED_ADVENT_DATA){
    return normalizeData(window.PRELOADED_ADVENT_DATA);
   }
-  const raw = localStorage.getItem("adventGame");
-  if(!raw) return structuredClone(defaultData);
-  return normalizeData(JSON.parse(raw));
+  return structuredClone(defaultData);
  }catch(e){
   return structuredClone(defaultData);
  }
