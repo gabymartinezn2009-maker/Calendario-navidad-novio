@@ -10,209 +10,268 @@
   --darkpink:#d986a8;
   --cream:#fff9ed;
   --green:#668c70;
+  --ink:#4b3d33;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:#e6f3e6;color:#57483d;
-  font-family:Georgia,serif;overflow:hidden
+  margin:0;background:#1c2329;color:var(--ink);
+  font-family:"Courier New",Courier,Georgia,monospace;overflow:hidden
 }
 button{
-  cursor:pointer;border:0;border-radius:14px;
-  padding:10px 16px;background:#f7d2df;color:#634454;
-  font-weight:bold;box-shadow:0 3px 0 #d5a9ba
+  cursor:pointer;border:3px solid #5a463a;border-radius:10px;
+  padding:9px 14px;background:#ffd8e6;color:#4f3543;
+  font-weight:bold;font-family:inherit;
+  box-shadow:0 3px 0 #5a463a;transition:transform .08s,filter .15s
 }
-button:hover{filter:brightness(1.05)}
+button:hover{filter:brightness(1.04)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
+
 #game{
   position:relative;width:100vw;height:100dvh;
-  overflow:hidden;background:#d9efd9
+  overflow:hidden;background:#1b242b
 }
 #world{
   position:absolute;width:1100px;height:800px;
   left:50%;top:50%;transform:translate(-50%,-50%);
   background:
-    radial-gradient(ellipse at center,#d7edcf 0%,#b9dcb5 100%);
-  border:8px solid #f8f0dc;border-radius:30px;
-  box-shadow:0 0 0 5px #b9a68b;
+    radial-gradient(circle at 50% 45%,#d8ebd2 0%,#b8d8b6 62%,#9bc39e 100%);
+  border:6px solid #fff8ea;border-radius:18px;
+  box-shadow:0 0 0 4px #4b3d33,0 18px 45px rgba(0,0,0,.45);
   overflow:hidden
 }
 #map{
-  position:absolute;width:1100px;height:800px;
-  background:
-    radial-gradient(ellipse,#e8f5df 20%,#d4e9d0 100%);
+  position:relative;width:1100px;height:800px;
+  background-image:
+    radial-gradient(rgba(255,255,255,.35) 1px,transparent 1px),
+    radial-gradient(rgba(92,135,98,.16) 1px,transparent 1px);
+  background-size:28px 28px;
+  background-position:0 0,14px 14px;
 }
+
 .path{
-  position:absolute;background:#e9dfc8;
-  border:4px solid #d3c4a8;border-radius:50px;
+  position:absolute;
+  background:#efe3c6;
+  border:3px solid #8c775b;
+  box-shadow:inset 0 0 0 3px #decba4,0 4px 0 rgba(90,74,56,.22);
+  border-radius:26px;
 }
+
+.flower{
+  position:absolute;width:10px;height:10px;border-radius:50%;
+  background:#fff6b3;box-shadow:0 0 0 2px #f29cb6;z-index:2;
+}
+.lamp{
+  position:absolute;width:12px;height:44px;background:#5e493b;
+  border-radius:4px;z-index:5;
+}
+.lamp:before{
+  content:"";position:absolute;top:-12px;left:-6px;
+  width:24px;height:16px;background:#ffe58f;
+  border:2px solid #5e493b;border-radius:6px 6px 2px 2px;
+  box-shadow:0 0 18px 6px rgba(255,224,115,.65);
+}
+
 .tree{
   position:absolute;width:0;height:0;
   border-left:36px solid transparent;
   border-right:36px solid transparent;
-  border-bottom:90px solid #668e72;
-  filter:drop-shadow(3px 5px 0 #a6c5a2);
+  border-bottom:88px solid #4e7c63;
+  filter:drop-shadow(0 5px 0 rgba(48,74,59,.35));
+  z-index:5;
 }
 .tree:after{
   content:"❄";position:absolute;left:-9px;top:28px;
-  color:white;font-size:23px
+  color:#ffffff;font-size:20px;text-shadow:0 0 4px #fff
 }
 .tree:before{
-  content:"";position:absolute;left:-9px;top:85px;
-  width:18px;height:20px;background:#9a6b4d
+  content:"";position:absolute;left:-9px;top:84px;
+  width:18px;height:18px;background:#875b40;border-radius:2px
 }
+
 .house{
-  position:absolute;width:120px;height:100px;
-  background:#f8d8c5;border:5px solid #fff7e8;
-  border-radius:12px;box-shadow:0 5px 0 #c3a58a;
+  position:absolute;width:126px;height:102px;
+  background:#fff0dc;border:4px solid #5b473b;
+  border-radius:10px;box-shadow:0 5px 0 rgba(91,71,59,.28);
+  z-index:5;
 }
 .house:before{
   content:"";position:absolute;left:-12px;top:-40px;
-  width:0;height:0;border-left:65px solid transparent;
-  border-right:65px solid transparent;border-bottom:45px solid #bb777a;
+  width:0;height:0;
+  border-left:75px solid transparent;
+  border-right:75px solid transparent;
+  border-bottom:44px solid #c96d77;
+  filter:drop-shadow(0 -2px 0 #5b473b);
 }
 .house:after{
-  content:"";position:absolute;bottom:0;left:43px;
-  width:30px;height:48px;background:#a77d66;border-radius:8px 8px 0 0;
+  content:"";position:absolute;bottom:0;left:46px;
+  width:30px;height:46px;background:#9c6f54;
+  border:3px solid #5b473b;border-bottom:0;border-radius:6px 6px 0 0;
+}
+.chimney{
+  position:absolute;top:-34px;right:18px;
+  width:16px;height:24px;background:#b6656d;
+  border:3px solid #5b473b;border-radius:3px 3px 0 0;z-index:-1
 }
 .window{
   position:absolute;width:24px;height:24px;
-  background:#fff3a5;border:3px solid white;
-  top:25px;left:10px;border-radius:5px
+  background:#ffe985;border:3px solid #5b473b;
+  top:24px;left:12px;border-radius:4px;
+  box-shadow:0 0 10px rgba(255,233,133,.8)
 }
+
 #snow{
- position:absolute;inset:0;pointer-events:none;z-index:20;
+ position:fixed;inset:0;pointer-events:none;z-index:90;
 }
 #snow i{
- position:absolute;top:-20px;color:white;
+ position:absolute;top:-24px;color:#ffffff;
  animation:fall linear infinite;
- text-shadow:0 0 4px #fff
+ text-shadow:0 0 5px rgba(255,255,255,.95);
+ user-select:none;
 }
 @keyframes fall{
- to{transform:translateY(110vh) rotate(360deg)}
+ to{transform:translateY(112vh) rotate(360deg)}
 }
+
 .gift{
- position:absolute;width:48px;height:48px;
- font-size:36px;text-align:center;cursor:pointer;
- transition:transform .2s;z-index:4;
- filter:drop-shadow(0 3px 3px #789)
+ position:absolute;width:48px;height:52px;
+ font-size:34px;text-align:center;pointer-events:none;
+ transition:transform .18s,filter .18s;z-index:6;
+ filter:drop-shadow(0 4px 2px rgba(55,75,65,.35))
 }
-.gift:hover{transform:scale(1.2)}
+.gift.highlight{
+ transform:scale(1.25) translateY(-4px);
+ filter:drop-shadow(0 0 10px #ffe066);
+}
 .gift span{
- display:block;font-size:13px;background:#fff8e9;
- border-radius:12px;padding:2px;margin-top:-4px
+ display:block;font-size:12px;background:#fff9ec;
+ border:2px solid #5b473b;border-radius:8px;
+ padding:1px 4px;margin-top:-4px;
+ color:#4b3d33;font-weight:bold;
 }
+
+.pixel-canvas{
+ display:block;
+ image-rendering:pixelated;
+ image-rendering:crisp-edges;
+ filter:drop-shadow(0 3px 2px rgba(0,0,0,.28));
+}
+
 #player{
- position:absolute;width:40px;height:54px;z-index:10;
+ position:absolute;width:64px;height:78px;z-index:12;
  transition:left .07s,top .07s;
 }
-.sprite{
- width:40px;height:54px;position:relative;
-}
-.sprite .hair{
- position:absolute;top:3px;left:8px;width:24px;height:13px;
- background:#f4e6a0;border-radius:10px 10px 4px 4px;
-}
-.sprite .face{
- position:absolute;top:11px;left:9px;width:22px;height:22px;
- background:#ffe0bd;border-radius:7px;
-}
-.sprite .eye{
- position:absolute;top:20px;width:4px;height:4px;
- background:#537a53;border-radius:50%;
-}
-.sprite .eye.left{left:14px}.sprite .eye.right{left:24px}
-.sprite .hat{
- position:absolute;top:-1px;left:5px;width:29px;height:10px;
- background:#c84e5c;border-radius:8px;
-}
-.sprite .hat:after{
- content:"";position:absolute;right:-4px;top:-7px;
- width:12px;height:12px;background:white;border-radius:50%
-}
-.sprite .body{
- position:absolute;top:32px;left:7px;width:26px;height:22px;
- background:#e8a8bd;border-radius:8px 8px 3px 3px;
-}
-.sprite .body:after{
- content:"";position:absolute;top:0;left:10px;width:6px;height:22px;
- background:#fff3e9
-}
+
 #dog{
- position:absolute;font-size:36px;z-index:9;
+ position:absolute;font-size:35px;z-index:10;
 }
 .name{
- font-size:12px;background:#fff9e8;padding:3px 8px;
- border-radius:10px;text-align:center;white-space:nowrap;
- box-shadow:0 2px 4px #aaa
+ font-size:12px;background:#fff9ec;padding:2px 8px;
+ border:2px solid #5b473b;border-radius:8px;
+ text-align:center;white-space:nowrap;
+ box-shadow:0 2px 0 rgba(91,71,59,.25);font-weight:bold;
+ margin-top:2px;
 }
 #avatar{
- position:absolute;left:650px;top:400px;z-index:10;
+ position:absolute;left:640px;top:382px;z-index:11;
  cursor:pointer;text-align:center
 }
-#avatar .person{
- width:45px;height:45px;margin:auto;
- font-size:35px;
-}
-#avatar .name{color:#ac597b}
+#avatar .name{color:#9e476b}
 #talk{
- position:absolute;top:-30px;left:50%;
- transform:translateX(-50%);white-space:nowrap;
+ position:absolute;top:-36px;left:50%;
+ transform:translateX(-50%);white-space:nowrap;z-index:15
 }
+
 #hud{
- position:absolute;top:10px;left:10px;right:10px;
+ position:absolute;top:12px;left:12px;right:12px;
  z-index:30;display:flex;justify-content:space-between;
- gap:10px;pointer-events:none
+ align-items:center;gap:10px;pointer-events:none
 }
 #hud>*{pointer-events:auto}
 #title{
- background:#fff9eb;padding:10px 15px;border-radius:15px;
- box-shadow:0 3px 5px #b5c7ad
+ background:#fff9ec;padding:9px 15px;border:3px solid #5b473b;
+ border-radius:12px;box-shadow:0 3px 0 #5b473b;font-weight:bold
 }
 #editorBtn{background:#fff0f6}
+
 #dialog{
- display:none;position:absolute;z-index:50;
+ display:none;position:absolute;z-index:150;
  left:50%;top:50%;transform:translate(-50%,-50%);
- width:min(90%,500px);max-height:85vh;overflow:auto;
- background:#fff9ed;border:5px solid #f1c9d6;
- border-radius:25px;padding:25px;box-shadow:0 10px 50px #888;
- text-align:center;
+ width:min(92%,540px);max-height:85vh;overflow:auto;
+ background:#12131a;color:#fff9ee;
+ border:4px solid #fff9ee;outline:4px solid #5b473b;
+ border-radius:10px;padding:22px;
+ box-shadow:0 14px 40px rgba(0,0,0,.55);
+ text-align:left;
 }
-#dialog h2{color:#b66e8b}
-#dialog img{max-width:100%;border-radius:15px}
-#dialog a{color:#b66e8b}
-#dialog textarea,#dialog input,#dialog select{
- width:100%;padding:10px;margin:5px 0;
- border-radius:10px;border:1px solid #ddbdc8;
- font-family:inherit
+#dialog h2{color:#ffd6e5;margin:0 0 8px 0;font-size:21px}
+#dialog .badge{
+ display:inline-block;background:#f7d2df;color:#4f3543;
+ padding:3px 9px;border-radius:6px;font-size:12px;font-weight:bold;
+ margin-bottom:10px
 }
-#dialog textarea{min-height:100px}
-#dialog .close{float:right}
+#dialog .section-box{
+ background:rgba(255,255,255,.06);
+ border:1px solid rgba(255,255,255,.22);
+ border-radius:8px;padding:10px 12px;margin:10px 0
+}
+#dialog .section-label{
+ color:#ffcae0;font-weight:bold;font-size:13px;margin-bottom:4px;display:block
+}
+#dialog img{
+ display:block;max-width:100%;max-height:240px;
+ border:3px solid #fff9ee;border-radius:8px;margin:10px auto;object-fit:cover
+}
+#dialog a{color:#ffd6e5}
+#dialog .close{float:right;padding:4px 10px}
+#dialog .footer-btn{margin-top:12px}
+
 #controls{
  position:absolute;bottom:15px;left:15px;z-index:30;
- display:grid;grid-template-columns:45px 45px 45px;
- grid-template-rows:45px 45px 45px;gap:4px;
+ display:grid;grid-template-columns:46px 46px 46px;
+ grid-template-rows:46px 46px 46px;gap:5px;
 }
-#controls button{padding:5px;opacity:.85}
+#controls button{padding:5px;opacity:.95}
 #controls .up{grid-column:2}
 #controls .left{grid-column:1;grid-row:2}
 #controls .down{grid-column:2;grid-row:2}
 #controls .right{grid-column:3;grid-row:2}
+#actionBtn{
+ grid-column:3;grid-row:3;background:#ffe599;display:none;
+}
+
 #hint{
- position:absolute;bottom:20px;right:15px;
- background:#fff9eb;border-radius:15px;padding:10px;
- z-index:30;font-size:13px
+ position:absolute;bottom:18px;right:15px;
+ background:#fff9ec;border:3px solid #5b473b;border-radius:12px;
+ padding:10px 14px;z-index:30;font-size:13px;
+ box-shadow:0 3px 0 #5b473b
 }
+
 #editor{
- display:none;position:absolute;z-index:60;inset:0;
- background:#fff9ed;overflow:auto;padding:20px;
+ display:none;position:absolute;z-index:160;inset:0;
+ background:#fff9ed;overflow:auto;padding:22px;
 }
-#editor h1{color:#b66e8b}
+#editor h1{color:#a85578;margin-top:0}
 .dayedit{
- border:2px solid #efcbd8;border-radius:18px;
- padding:15px;margin:15px 0;background:white
+ border:3px solid #5b473b;border-radius:14px;
+ padding:16px;margin:16px 0;background:#ffffff;
+ box-shadow:0 4px 0 rgba(91,71,59,.15)
 }
+.dayedit h3{margin-top:0;color:#8f4263}
+.dayedit label{display:block;font-weight:bold;margin-top:8px;font-size:13px}
+.dayedit textarea,.dayedit input,.dayedit select{
+ width:100%;padding:9px;margin:4px 0 6px 0;
+ border-radius:8px;border:2px solid #cbb7bf;
+ font-family:inherit;background:#fffdfa
+}
+.dayedit textarea{min-height:85px}
+.img-preview{
+ width:96px;height:96px;object-fit:cover;
+ border:2px solid #5b473b;border-radius:8px;margin:6px 0;display:block
+}
+
 @media(max-width:600px){
- #world{transform:translate(-50%,-50%) scale(.65);transform-origin:center}
- #hint{font-size:11px;max-width:150px}
+ #world{transform:translate(-50%,-50%) scale(.62);transform-origin:center}
+ #hint{font-size:11px;max-width:165px}
  #hud{font-size:12px}
 }
 </style>
@@ -223,21 +282,36 @@ button:hover{filter:brightness(1.05)}
  <div id="world">
   <div id="map">
 
-   <div class="path" style="left:400px;top:180px;width:250px;height:80px"></div>
-   <div class="path" style="left:450px;top:220px;width:90px;height:350px"></div>
-   <div class="path" style="left:200px;top:450px;width:500px;height:80px"></div>
+   <div class="path" style="left:400px;top:180px;width:260px;height:76px"></div>
+   <div class="path" style="left:455px;top:210px;width:82px;height:355px"></div>
+   <div class="path" style="left:200px;top:450px;width:510px;height:76px"></div>
+   <div class="path" style="left:650px;top:210px;width:72px;height:290px"></div>
+
+   <div class="flower" style="left:360px;top:280px"></div>
+   <div class="flower" style="left:580px;top:270px"></div>
+   <div class="flower" style="left:240px;top:420px"></div>
+   <div class="flower" style="left:750px;top:540px"></div>
+   <div class="flower" style="left:420px;top:630px"></div>
+
+   <div class="lamp" style="left:385px;top:145px"></div>
+   <div class="lamp" style="left:555px;top:395px"></div>
+   <div class="lamp" style="left:735px;top:415px"></div>
 
    <div class="house" style="left:90px;top:120px">
+    <div class="chimney"></div>
     <div class="window"></div>
    </div>
-   <div class="house" style="left:850px;top:150px;background:#cde3dc">
-    <div class="window" style="left:80px"></div>
+   <div class="house" style="left:850px;top:150px;background:#d8ebe4">
+    <div class="chimney"></div>
+    <div class="window" style="left:84px"></div>
    </div>
-   <div class="house" style="left:130px;top:590px;background:#e5c9e8">
+   <div class="house" style="left:130px;top:590px;background:#ebd6ed">
+    <div class="chimney"></div>
     <div class="window"></div>
    </div>
-   <div class="house" style="left:850px;top:580px;background:#f5e4b4">
-    <div class="window" style="left:80px"></div>
+   <div class="house" style="left:850px;top:580px;background:#f7e9bd">
+    <div class="chimney"></div>
+    <div class="window" style="left:84px"></div>
    </div>
 
    <div class="tree" style="left:260px;top:110px"></div>
@@ -253,7 +327,7 @@ button:hover{filter:brightness(1.05)}
 
    <div id="avatar">
     <div id="talk"><button onclick="talk()">Hablar ♡</button></div>
-    <div class="person">👧🏻</div>
+    <canvas id="gabyCanvas" class="pixel-canvas" width="52" height="72" style="margin:auto"></canvas>
     <div class="name">Gaby</div>
    </div>
 
@@ -262,15 +336,8 @@ button:hover{filter:brightness(1.05)}
     <div class="name">Chocorramo</div>
    </div>
 
-   <div id="player" style="left:500px;top:500px">
-    <div class="sprite">
-     <div class="hat"></div>
-     <div class="hair"></div>
-     <div class="face"></div>
-     <div class="eye left"></div>
-     <div class="eye right"></div>
-     <div class="body"></div>
-    </div>
+   <div id="player" style="left:490px;top:485px">
+    <canvas id="boyCanvas" class="pixel-canvas" width="64" height="78"></canvas>
    </div>
 
   </div>
@@ -280,7 +347,10 @@ button:hover{filter:brightness(1.05)}
 
  <div id="hud">
   <div id="title">🎄 24 días para llegar a ti ♡</div>
-  <button id="editorBtn" onclick="openEditor()">✏️ Editor</button>
+  <div style="display:flex;gap:6px;">
+   <button id="musicBtn" onclick="toggleMusic()">🎵 Música: OFF</button>
+   <button id="editorBtn" onclick="openEditor()">✏️ Editor</button>
+  </div>
  </div>
 
  <div id="controls">
@@ -288,9 +358,10 @@ button:hover{filter:brightness(1.05)}
   <button class="left" onpointerdown="move(-1,0)">⬅️</button>
   <button class="down" onpointerdown="move(0,1)">⬇️</button>
   <button class="right" onpointerdown="move(1,0)">➡️</button>
+  <button id="actionBtn" onclick="interactNearest()">🎁 Abrir</button>
  </div>
 
- <div id="hint">Camina con WASD o las flechas ♡<br>Acércate a los regalos para abrirlos.</div>
+ <div id="hint">Camina con WASD o Flechas.<br><b>Acércate a un regalo y pulsa [E] o [Abrir].</b></div>
 
  <div id="dialog">
   <button class="close" onclick="closeDialog()">✖</button>
@@ -300,54 +371,232 @@ button:hover{filter:brightness(1.05)}
  <div id="editor">
   <button style="float:right" onclick="closeEditor()">Salir del editor</button>
   <h1>🎄 Editor del calendario</h1>
-  <p>Modifica los regalos, cartas, fotos, retos y enlaces.</p>
-  <label>Mensaje inicial de Gaby:</label>
-  <textarea id="introEdit"></textarea>
-  <button onclick="saveIntro()">Guardar bienvenida</button>
+  <p>Personaliza cada día con su tipo, carta, foto, reto, cupón y la canción que los representa.</p>
+
+  <div class="dayedit">
+   <h3>🎵 Música ambiental del juego</h3>
+   <label>Subir archivo de audio MP3 (opcional):</label>
+   <input type="file" accept="audio/*" onchange="uploadMusic(event)">
+  </div>
+
+  <div class="dayedit">
+   <h3>💌 Mensaje inicial de Gaby</h3>
+   <textarea id="introEdit"></textarea>
+   <button onclick="saveIntro()">Guardar bienvenida</button>
+  </div>
+
   <div id="dayEditors"></div>
   <hr>
   <button onclick="exportData()">📦 Exportar respaldo</button>
   <input type="file" id="importFile" accept=".json" onchange="importData(event)">
-  <button onclick="resetData()">Restablecer</button>
+  <button onclick="resetData()">Restablecer todo</button>
  </div>
 </div>
 
+<audio id="bgMusic" loop src="https://cdn.pixabay.com/download/audio/2022/11/22/audio_feb3763eb8.mp3?filename=christmas-background-music-127390.mp3"></audio>
+
 <script>
-const giftColors=[
- "🎁","🎀","🎁","🎄","🎁","💝","🎁","🎀",
- "🎁","💝","🎁","🎀","🎁","🎄","🎁","💝",
- "🎁","🎀","🎁","💝","🎁","🎀","🎁","💝"
-];
+// Dibujo pixel-art de los avatares
+function drawPixelGrid(canvasId, scale, palette, rows){
+ const canvas=document.getElementById(canvasId);
+ const ctx=canvas.getContext("2d");
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ rows.forEach((row,y)=>{
+  for(let x=0;x<row.length;x++){
+   const ch=row[x];
+   if(ch==="."||!palette[ch])continue;
+   ctx.fillStyle=palette[ch];
+   ctx.fillRect(x*scale,y*scale,scale,scale);
+  }
+ });
+}
+
+// Avatar del jugador (chico rubio, ojos verdes, gorro rojo, saco navideño)
+drawPixelGrid("boyCanvas", 3, {
+ "K":"#231917",
+ "R":"#c82834",
+ "D":"#8f1722",
+ "W":"#fff9f5",
+ "B":"#f5d158",
+ "L":"#ffe28a",
+ "P":"#f7cba8",
+ "S":"#d9a582",
+ "G":"#2ea84f",
+ "H":"#7be092",
+ "C":"#3d241c",
+ "T":"#5e5552",
+ "Y":"#f2b830"
+},[
+ ".......KKKKKK.........",
+ "......KRRRRRRK........",
+ ".....KRRRRRRRRK.......",
+ "....KRRRRRRRRRRK......",
+ "....KDDDDDDDDDDK......",
+ "....WWWWWWWWWWWWWW....",
+ "...KWPPPPPPPPPPPPWK...",
+ "....KBBBBBBBBBBBBK....",
+ "...KBBLLLLLLLLLLBBK...",
+ "...KBBBBBBBBBBBBBBK...",
+ "...KBBPPPKKKKPPPKBK...",
+ "...KBBPPGGGGPPGGKBK...",
+ "...KBBPPHHHHPPHHKKK...",
+ "...KBBPPPPPPPPPPPBK...",
+ "...KBBPPPKKKKPPPBK....",
+ "....KPPPPPPPPPPPPK....",
+ ".....KKKKKKKKKKKK.....",
+ "....KKKKKKKKKKKKKK....",
+ "...KRRRRRKKKKRRRRRK...",
+ "..KRRRRRRKPPKRRRRRRK..",
+ ".KRRRRRRRRPPKRRRRRRRK.",
+ ".KRRKRRRRRRRRRRRRKRRK.",
+ ".KRRKRRRRKWWKRRRRKRRK.",
+ "..KKKRRRRKWWKRRRRKKK..",
+ ".KKKKRRRRKWWKRRRRKKKK.",
+ "KRRRRKRRRRRRRRRRKRRRRK",
+ "KRRYYKRRRRRRRRRRKYYRRK",
+ "KRRRRKRRRRRRRRRRKRRRRK",
+ "KRRGGKRRRRKWWKRRRRKRRK",
+ "KRRRRKRRRRKWWKRRRRKRRRRK",
+ "KRRRRKRRRRKWWKRRRRKRRRRK",
+ ".KKKKKCCCCKKCCCCKKKKK.",
+ "......KCCCKKKCCCK.....",
+ "......KCCCKKKCCCK.....",
+ ".....KTTTTKKKKTTTTK...",
+ ".....KKKKKKKKKKKKKK..."
+]);
+
+// Avatar de Gaby (cabello castaño, ojos marrones, gorro y abrigo rosado)
+drawPixelGrid("gabyCanvas", 3, {
+ "K":"#231917",
+ "R":"#c94a5a",
+ "L":"#f28ca3",
+ "W":"#fff9f5",
+ "B":"#6e3f29",
+ "M":"#8f5438",
+ "P":"#f7cba8",
+ "S":"#d9a582",
+ "E":"#5c321e",
+ "A":"#94593d",
+ "I":"#f59cb8",
+ "J":"#f7bcd0",
+ "F":"#d45d85"
+},[
+ "......KKKKKK......",
+ ".....KRRRRRRK.....",
+ "....KRRRRRRRRK....",
+ "....KLLLLLLLLK....",
+ "....WWWWWWWWWW....",
+ "...KBBBBBBBBBBK...",
+ "...KBMMMMMMMMMBK..",
+ "..KBBPPPPPPPPBBK..",
+ "..KBBPPEEKKPPEEBK.",
+ "..KBBPPAEKKPAEEBK.",
+ "..KBBPPPPPPPPPPBBK",
+ "..KBBPPPKKKKPPPBBK",
+ "..KBBPPPPPPPPPPBBK",
+ "..KBBKPPPPPPPPKBBK",
+ "..KBBKKKKKKKKKKBBK",
+ "..KBBKJJJJJJJJKBK.",
+ "..KBBKIIIIIIIIKBK.",
+ ".KBBKIIIIIKIIIIKBK",
+ ".KBBKIIIIIKIIIIKBK",
+ ".KBBKIIIIIIIIIIKBK",
+ ".KBBKJJJJJJJJJJKBK",
+ ".KBBKIIIIIIIIIIKBK",
+ "..KKKIIIIIIIIIIKKK",
+ "...KKKFFFFFFFFKKK.",
+ "....KFFFFKKKKFFFFK",
+ "....KFFFFKKKKFFFFK",
+ ".....KIIKKKKIIK...",
+ ".....KIIKKKKIIK...",
+ "....KFFFK..KFFFK..",
+ "....KKKKK..KKKKK.."
+]);
 
 const defaultData={
- intro:"¡Hola, mi amor! ♡ Bienvenido a este pequeño mundo que preparé para ti. Hay 24 regalitos y cada uno guarda algo especial. Espero que disfrutes este viaje. Te amo.",
+ music:"",
+ intro:"¡Hola, mi amor! ♡ Bienvenido a este rinconcito cozy que preparé para ti. Camina cerca de cada regalito y presiona [E] para descubrir lo que guarda.",
  days:Array.from({length:24},(_,i)=>({
   title:"Día "+(i+1),
   type:"Carta",
-  content:"Aquí va tu sorpresa ♡",
-  image:"",
-  link:"",
-  color:giftColors[i]
+  letter:"Aquí va tu cartita del día "+(i+1)+" ♡",
+  photo:"",
+  challenge:"",
+  coupon:"",
+  song:"",
+  link:""
  }))
 };
 
 let data=loadData();
+function migrateDay(d,i){
+ return {
+  title:d.title||("Día "+(i+1)),
+  type:d.type||"Carta",
+  letter:d.letter!==undefined?d.letter:(d.content||""),
+  photo:d.photo!==undefined?d.photo:(d.image||""),
+  challenge:d.challenge||"",
+  coupon:d.coupon||"",
+  song:d.song||"",
+  link:d.link||""
+ };
+}
 function loadData(){
  try{
-  return JSON.parse(localStorage.getItem("adventGame"))||structuredClone(defaultData);
+  const parsed=JSON.parse(localStorage.getItem("adventGame"));
+  if(!parsed)return structuredClone(defaultData);
+  return {
+   music:parsed.music||"",
+   intro:parsed.intro||defaultData.intro,
+   days:Array.from({length:24},(_,i)=>migrateDay((parsed.days&&parsed.days[i])||{},i))
+  };
  }catch(e){return structuredClone(defaultData)}
 }
 function saveData(){
  localStorage.setItem("adventGame",JSON.stringify(data));
 }
+
+const bgMusic=document.getElementById("bgMusic");
+let isPlaying=false;
+if(data.music) bgMusic.src=data.music;
+
+function toggleMusic(){
+ if(isPlaying){
+  bgMusic.pause();
+  isPlaying=false;
+  document.getElementById("musicBtn").innerText="🎵 Música: OFF";
+ }else{
+  bgMusic.play().then(()=>{
+   isPlaying=true;
+   document.getElementById("musicBtn").innerText="🎵 Música: ON";
+  }).catch(()=>{
+   alert("Toca la pantalla para activar el sonido.");
+  });
+ }
+}
+
+function uploadMusic(e){
+ const file=e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=function(ev){
+  data.music=ev.target.result;
+  bgMusic.src=data.music;
+  saveData();
+  alert("¡Audio ambiental guardado! ♡");
+ };
+ reader.readAsDataURL(file);
+}
+
 function createSnow(){
  const snow=document.getElementById("snow");
- for(let i=0;i<100;i++){
-  let f=document.createElement("i");
+ snow.innerHTML="";
+ for(let i=0;i<70;i++){
+  const f=document.createElement("i");
   f.innerHTML="❄";
-  f.style.left=Math.random()*100+"%";
-  f.style.fontSize=(5+Math.random()*14)+"px";
-  f.style.animationDuration=(4+Math.random()*8)+"s";
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=(8+Math.random()*14)+"px";
+  f.style.animationDuration=(5+Math.random()*8)+"s";
   f.style.animationDelay=(-Math.random()*10)+"s";
   snow.appendChild(f);
  }
@@ -369,24 +618,27 @@ function createGifts(){
  data.days.forEach((d,i)=>{
   const g=document.createElement("div");
   g.className="gift";
+  g.id="gift-"+i;
   g.style.left=positions[i][0]+"px";
   g.style.top=positions[i][1]+"px";
-  g.innerHTML=d.color+"<span>"+(i+1)+"</span>";
-  g.onclick=()=>openGift(i);
+  g.innerHTML="🎁<span>"+(i+1)+"</span>";
   giftsEl.appendChild(g);
  });
 }
 createGifts();
 
-let playerX=500,playerY=500;
+let playerX=490,playerY=485;
+let nearestGiftIndex=-1;
 const player=document.getElementById("player");
+
 function move(dx,dy){
- playerX=Math.max(20,Math.min(1040,playerX+dx*18));
- playerY=Math.max(20,Math.min(740,playerY+dy*18));
+ playerX=Math.max(20,Math.min(1020,playerX+dx*18));
+ playerY=Math.max(20,Math.min(720,playerY+dy*18));
  player.style.left=playerX+"px";
  player.style.top=playerY+"px";
  checkNear();
 }
+
 window.addEventListener("keydown",e=>{
  const k=e.key.toLowerCase();
  if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
@@ -394,33 +646,71 @@ window.addEventListener("keydown",e=>{
  if(k==="arrowdown"||k==="s")move(0,1);
  if(k==="arrowleft"||k==="a")move(-1,0);
  if(k==="arrowright"||k==="d")move(1,0);
- if(k==="e")checkNear(true);
+ if(k==="e")interactNearest();
 });
 
-function checkNear(interact=false){
+function checkNear(){
  let nearest=-1,dist=Infinity;
+ const centerX=playerX+32, centerY=playerY+45;
  positions.forEach((p,i)=>{
-  let d=Math.hypot(playerX-p[0],playerY-p[1]);
+  const d=Math.hypot(centerX-(p[0]+24),centerY-(p[1]+26));
   if(d<dist){dist=d;nearest=i}
  });
- if(dist<75){
-  if(interact)openGift(nearest);
+ document.querySelectorAll(".gift").forEach(g=>g.classList.remove("highlight"));
+ const actionBtn=document.getElementById("actionBtn");
+
+ if(dist<66){
+  nearestGiftIndex=nearest;
+  document.getElementById("gift-"+nearest).classList.add("highlight");
+  actionBtn.style.display="block";
+ }else{
+  nearestGiftIndex=-1;
+  actionBtn.style.display="none";
+ }
+}
+
+function interactNearest(){
+ if(nearestGiftIndex!==-1){
+  openGift(nearestGiftIndex);
  }
 }
 
 function talk(){
- showDialog("<h2>♡ Gaby ♡</h2><p>"+data.intro+"</p><button onclick='closeDialog()'>Comenzar ♡</button>");
+ showDialog(
+  "<h2>* Gaby</h2>"+
+  "<div class='section-box'><p style='margin:0'>"+escapeHTML(data.intro).replace(/\n/g,"<br>")+"</p></div>"+
+  "<button class='footer-btn' onclick='closeDialog()'>* Continuar ♡</button>"
+ );
 }
+
 function openGift(i){
  const d=data.days[i];
- let content="<h2>"+d.title+"</h2>";
- content+="<p><b>"+d.type+"</b></p>";
- content+="<p>"+escapeHTML(d.content).replace(/\n/g,"<br>")+"</p>";
- if(d.image)content+="<img src='"+safeURL(d.image)+"' alt='Foto'>";
- if(d.link)content+="<p><a href='"+safeURL(d.link)+"' target='_blank' rel='noopener'>Abrir regalo ♡</a></p>";
- content+="<button onclick='closeDialog()'>Cerrar ♡</button>";
- showDialog(content);
+ let html="<h2>* "+escapeHTML(d.title)+"</h2>";
+ html+="<span class='badge'>Tipo: "+escapeHTML(d.type)+"</span>";
+
+ if(d.letter && d.letter.trim()){
+  html+="<div class='section-box'><span class='section-label'>💌 Carta</span><p style='margin:0'>"+escapeHTML(d.letter).replace(/\n/g,"<br>")+"</p></div>";
+ }
+ if(d.photo){
+  html+="<div class='section-box'><span class='section-label'>📷 Foto</span><img src='"+d.photo+"' alt='Foto del regalo'></div>";
+ }
+ if(d.challenge && d.challenge.trim()){
+  html+="<div class='section-box'><span class='section-label'>🎯 Reto</span><p style='margin:0'>"+escapeHTML(d.challenge).replace(/\n/g,"<br>")+"</p></div>";
+ }
+ if(d.coupon && d.coupon.trim()){
+  html+="<div class='section-box'><span class='section-label'>🎟️ Cupón</span><p style='margin:0'>"+escapeHTML(d.coupon).replace(/\n/g,"<br>")+"</p></div>";
+ }
+ if(d.song && d.song.trim()){
+  html+="<div class='section-box'><span class='section-label'>🎶 Música que nos representa</span><p style='margin:0'>"+escapeHTML(d.song)+"</p></div>";
+ }
+ if(d.link && d.link.trim()){
+  html+="<p><a href='"+safeURL(d.link)+"' target='_blank' rel='noopener'>🔗 Abrir enlace especial ♡</a></p>";
+ }
+
+ html+="<button class='footer-btn' onclick='closeDialog()'>* Cerrar ♡</button>";
+ showDialog(html);
 }
+
 function showDialog(html){
  document.getElementById("dialogContent").innerHTML=html;
  document.getElementById("dialog").style.display="block";
@@ -429,12 +719,14 @@ function closeDialog(){
  document.getElementById("dialog").style.display="none";
 }
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,m=>({
- "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
+ return String(s||"").replace(/[&<>"']/g,m=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
  }[m]));
 }
 function safeURL(s){
- return escapeHTML(s);
+ const trimmed=String(s||"").trim();
+ if(/^https?:\/\//i.test(trimmed))return escapeHTML(trimmed);
+ return "#";
 }
 
 function openEditor(){
@@ -442,46 +734,84 @@ function openEditor(){
  document.getElementById("introEdit").value=data.intro;
  const ed=document.getElementById("dayEditors");
  ed.innerHTML="";
+
  data.days.forEach((d,i)=>{
   ed.innerHTML+=`
   <div class="dayedit">
    <h3>🎁 Día ${i+1}</h3>
-   <label>Título:</label>
-   <input id="title${i}" value="${escapeHTML(d.title)}">
-   <label>Tipo:</label>
+
+   <label>Tipo de sorpresa:</label>
    <select id="type${i}">
-    ${["Carta","Reto","Cupón","Foto","Audio","Juego","Enlace","Sorpresa"].map(t=>
+    ${["Carta","Reto","Cupón","Foto","Música","Juego","Enlace","Sorpresa"].map(t=>
      `<option ${d.type===t?"selected":""}>${t}</option>`).join("")}
    </select>
-   <label>Contenido:</label>
-   <textarea id="content${i}">${escapeHTML(d.content)}</textarea>
-   <label>URL de fotografía (opcional):</label>
-   <input id="image${i}" value="${escapeHTML(d.image)}">
-   <label>Enlace (opcional):</label>
-   <input id="link${i}" value="${escapeHTML(d.link)}">
-   <label>Color del regalo:</label>
-   <input id="color${i}" value="${escapeHTML(d.color)}">
-   <button onclick="saveDay(${i})">Guardar día ${i+1}</button>
+
+   <label>Título del día:</label>
+   <input id="title${i}" value="${escapeHTML(d.title)}">
+
+   <label>💌 Carta:</label>
+   <textarea id="letter${i}" placeholder="Escribe aquí tu cartita...">${escapeHTML(d.letter)}</textarea>
+
+   <label>📷 Foto (subir desde tu dispositivo):</label>
+   <input type="file" accept="image/*" onchange="uploadPhoto(event, ${i})">
+   ${d.photo
+     ? `<img src="${d.photo}" class="img-preview" id="prev${i}">`
+     : `<img id="prev${i}" class="img-preview" style="display:none">`}
+
+   <label>🎯 Reto:</label>
+   <textarea id="challenge${i}" placeholder="Escribe un reto divertido o romántico...">${escapeHTML(d.challenge)}</textarea>
+
+   <label>🎟️ Cupón:</label>
+   <input id="coupon${i}" value="${escapeHTML(d.coupon)}" placeholder="Ej: Vale por un abrazo largo o una salida a comer...">
+
+   <label>🎶 Música que nos representa (nombre de la canción / artista):</label>
+   <input id="song${i}" value="${escapeHTML(d.song)}" placeholder="Escribe aquí el nombre de la canción...">
+
+   <label>🔗 Enlace opcional:</label>
+   <input id="link${i}" value="${escapeHTML(d.link)}" placeholder="https://...">
+
+   <button onclick="saveDay(${i})">Guardar Día ${i+1} ♡</button>
   </div>`;
  });
 }
-function saveDay(i){
- data.days[i].title=document.getElementById("title"+i).value;
- data.days[i].type=document.getElementById("type"+i).value;
- data.days[i].content=document.getElementById("content"+i).value;
- data.days[i].image=document.getElementById("image"+i).value;
- data.days[i].link=document.getElementById("link"+i).value;
- data.days[i].color=document.getElementById("color"+i).value;
- saveData();createGifts();
- alert("¡Día guardado! ♡");
+
+function uploadPhoto(e,i){
+ const file=e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=function(ev){
+  data.days[i].photo=ev.target.result;
+  const prev=document.getElementById("prev"+i);
+  prev.src=ev.target.result;
+  prev.style.display="block";
+ };
+ reader.readAsDataURL(file);
 }
+
+function saveDay(i){
+ data.days[i].type=document.getElementById("type"+i).value;
+ data.days[i].title=document.getElementById("title"+i).value;
+ data.days[i].letter=document.getElementById("letter"+i).value;
+ data.days[i].challenge=document.getElementById("challenge"+i).value;
+ data.days[i].coupon=document.getElementById("coupon"+i).value;
+ data.days[i].song=document.getElementById("song"+i).value;
+ data.days[i].link=document.getElementById("link"+i).value;
+ saveData();
+ createGifts();
+ checkNear();
+ alert("¡Día "+(i+1)+" guardado! ♡");
+}
+
 function saveIntro(){
  data.intro=document.getElementById("introEdit").value;
- saveData();alert("¡Bienvenida guardada! ♡");
+ saveData();
+ alert("¡Bienvenida guardada! ♡");
 }
+
 function closeEditor(){
  document.getElementById("editor").style.display="none";
 }
+
 function exportData(){
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
  const a=document.createElement("a");
@@ -490,23 +820,35 @@ function exportData(){
  a.click();
  URL.revokeObjectURL(a.href);
 }
+
 function importData(e){
  const file=e.target.files[0];
  if(!file)return;
  const reader=new FileReader();
  reader.onload=()=>{
- try{
-  data=JSON.parse(reader.result);
-  saveData();createGifts();openEditor();
-  alert("¡Respaldo cargado!");
- }catch(err){alert("Archivo inválido")}
+  try{
+   const parsed=JSON.parse(reader.result);
+   data={
+    music:parsed.music||"",
+    intro:parsed.intro||defaultData.intro,
+    days:Array.from({length:24},(_,i)=>migrateDay((parsed.days&&parsed.days[i])||{},i))
+   };
+   saveData();
+   createGifts();
+   openEditor();
+   if(data.music) bgMusic.src=data.music;
+   alert("¡Respaldo cargado! ♡");
+  }catch(err){alert("Archivo inválido")}
  };
  reader.readAsText(file);
 }
+
 function resetData(){
- if(confirm("¿Restablecer los contenidos?")){
+ if(confirm("¿Restablecer todo el contenido?")){
   data=structuredClone(defaultData);
-  saveData();createGifts();openEditor();
+  saveData();
+  createGifts();
+  openEditor();
  }
 }
 </script>
