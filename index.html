@@ -19,7 +19,7 @@ body{
 }
 button{
   cursor:pointer;border:3px solid #5a463a;border-radius:10px;
-  padding:9px 14px;background:#ffd8e6;color:#4f3543;
+  padding:8px 12px;background:#ffd8e6;color:#4f3543;
   font-weight:bold;font-family:inherit;
   box-shadow:0 3px 0 #5a463a;transition:transform .08s,filter .15s
 }
@@ -28,11 +28,14 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
 
 #game{
   position:relative;width:100vw;height:100dvh;
-  overflow:hidden;background:#1b242b
+  overflow:hidden;background:#1b242b;touch-action:none
+}
+#camera{
+  position:absolute;left:0;top:0;
+  transform-origin:0 0;
 }
 #world{
-  position:absolute;width:1100px;height:800px;
-  left:50%;top:50%;transform:translate(-50%,-50%);
+  position:relative;width:1100px;height:800px;
   background:
     radial-gradient(circle at 50% 45%,#d8ebd2 0%,#b8d8b6 62%,#9bc39e 100%);
   border:6px solid #fff8ea;border-radius:18px;
@@ -149,16 +152,19 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
  color:#4b3d33;font-weight:bold;
 }
 
-.pixel-canvas{
+.pixel-sprite{
  display:block;
  image-rendering:pixelated;
  image-rendering:crisp-edges;
- filter:drop-shadow(0 3px 2px rgba(0,0,0,.28));
+ filter:drop-shadow(0 4px 2px rgba(0,0,0,.32));
 }
 
 #player{
- position:absolute;width:64px;height:78px;z-index:12;
- transition:left .07s,top .07s;
+ position:absolute;width:66px;height:78px;z-index:12;
+ transition:left .06s,top .06s;
+}
+#player.flip .pixel-sprite{
+ transform:scaleX(-1);
 }
 
 #dog{
@@ -182,19 +188,19 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
 }
 
 #hud{
- position:absolute;top:12px;left:12px;right:12px;
- z-index:30;display:flex;justify-content:space-between;
- align-items:center;gap:10px;pointer-events:none
+ position:fixed;top:12px;left:12px;right:12px;
+ z-index:40;display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:8px;pointer-events:none
 }
 #hud>*{pointer-events:auto}
 #title{
- background:#fff9ec;padding:9px 15px;border:3px solid #5b473b;
+ background:#fff9ec;padding:8px 14px;border:3px solid #5b473b;
  border-radius:12px;box-shadow:0 3px 0 #5b473b;font-weight:bold
 }
 #editorBtn{background:#fff0f6}
 
 #dialog{
- display:none;position:absolute;z-index:150;
+ display:none;position:fixed;z-index:150;
  left:50%;top:50%;transform:translate(-50%,-50%);
  width:min(92%,540px);max-height:85vh;overflow:auto;
  background:#12131a;color:#fff9ee;
@@ -226,7 +232,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
 #dialog .footer-btn{margin-top:12px}
 
 #controls{
- position:absolute;bottom:15px;left:15px;z-index:30;
+ position:fixed;bottom:15px;left:15px;z-index:40;
  display:grid;grid-template-columns:46px 46px 46px;
  grid-template-rows:46px 46px 46px;gap:5px;
 }
@@ -239,15 +245,33 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
  grid-column:3;grid-row:3;background:#ffe599;display:none;
 }
 
+#mapPad{
+ position:fixed;bottom:15px;right:15px;z-index:40;
+ display:grid;grid-template-columns:38px 38px 38px;
+ grid-template-rows:38px 38px 38px;gap:4px;
+ background:rgba(255,249,236,.92);
+ border:3px solid #5b473b;border-radius:12px;
+ padding:6px;box-shadow:0 3px 0 #5b473b;
+}
+#mapPad button{padding:2px;font-size:13px}
+#mapPad .m-up{grid-column:2}
+#mapPad .m-left{grid-column:1;grid-row:2}
+#mapPad .m-center{grid-column:2;grid-row:2;background:#e5f3e5;font-size:11px}
+#mapPad .m-right{grid-column:3;grid-row:2}
+#mapPad .m-down{grid-column:2;grid-row:3}
+#mapPad .m-label{
+ grid-column:1 / span 3;text-align:center;font-size:11px;font-weight:bold;line-height:1.2
+}
+
 #hint{
- position:absolute;bottom:18px;right:15px;
+ position:fixed;bottom:162px;right:15px;
  background:#fff9ec;border:3px solid #5b473b;border-radius:12px;
- padding:10px 14px;z-index:30;font-size:13px;
- box-shadow:0 3px 0 #5b473b
+ padding:8px 12px;z-index:40;font-size:12px;
+ box-shadow:0 3px 0 #5b473b;max-width:225px
 }
 
 #editor{
- display:none;position:absolute;z-index:160;inset:0;
+ display:none;position:fixed;z-index:160;inset:0;
  background:#fff9ed;overflow:auto;padding:22px;
 }
 #editor h1{color:#a85578;margin-top:0}
@@ -268,78 +292,74 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
  width:96px;height:96px;object-fit:cover;
  border:2px solid #5b473b;border-radius:8px;margin:6px 0;display:block
 }
-
-@media(max-width:600px){
- #world{transform:translate(-50%,-50%) scale(.62);transform-origin:center}
- #hint{font-size:11px;max-width:165px}
- #hud{font-size:12px}
-}
 </style>
 </head>
 <body>
 
 <div id="game">
- <div id="world">
-  <div id="map">
+ <div id="camera">
+  <div id="world">
+   <div id="map">
 
-   <div class="path" style="left:400px;top:180px;width:260px;height:76px"></div>
-   <div class="path" style="left:455px;top:210px;width:82px;height:355px"></div>
-   <div class="path" style="left:200px;top:450px;width:510px;height:76px"></div>
-   <div class="path" style="left:650px;top:210px;width:72px;height:290px"></div>
+    <div class="path" style="left:400px;top:180px;width:260px;height:76px"></div>
+    <div class="path" style="left:455px;top:210px;width:82px;height:355px"></div>
+    <div class="path" style="left:200px;top:450px;width:510px;height:76px"></div>
+    <div class="path" style="left:650px;top:210px;width:72px;height:290px"></div>
 
-   <div class="flower" style="left:360px;top:280px"></div>
-   <div class="flower" style="left:580px;top:270px"></div>
-   <div class="flower" style="left:240px;top:420px"></div>
-   <div class="flower" style="left:750px;top:540px"></div>
-   <div class="flower" style="left:420px;top:630px"></div>
+    <div class="flower" style="left:360px;top:280px"></div>
+    <div class="flower" style="left:580px;top:270px"></div>
+    <div class="flower" style="left:240px;top:420px"></div>
+    <div class="flower" style="left:750px;top:540px"></div>
+    <div class="flower" style="left:420px;top:630px"></div>
 
-   <div class="lamp" style="left:385px;top:145px"></div>
-   <div class="lamp" style="left:555px;top:395px"></div>
-   <div class="lamp" style="left:735px;top:415px"></div>
+    <div class="lamp" style="left:385px;top:145px"></div>
+    <div class="lamp" style="left:555px;top:395px"></div>
+    <div class="lamp" style="left:735px;top:415px"></div>
 
-   <div class="house" style="left:90px;top:120px">
-    <div class="chimney"></div>
-    <div class="window"></div>
+    <div class="house" style="left:90px;top:120px">
+     <div class="chimney"></div>
+     <div class="window"></div>
+    </div>
+    <div class="house" style="left:850px;top:150px;background:#d8ebe4">
+     <div class="chimney"></div>
+     <div class="window" style="left:84px"></div>
+    </div>
+    <div class="house" style="left:130px;top:590px;background:#ebd6ed">
+     <div class="chimney"></div>
+     <div class="window"></div>
+    </div>
+    <div class="house" style="left:850px;top:580px;background:#f7e9bd">
+     <div class="chimney"></div>
+     <div class="window" style="left:84px"></div>
+    </div>
+
+    <div class="tree" style="left:260px;top:110px"></div>
+    <div class="tree" style="left:320px;top:170px"></div>
+    <div class="tree" style="left:760px;top:110px"></div>
+    <div class="tree" style="left:800px;top:300px"></div>
+    <div class="tree" style="left:270px;top:610px"></div>
+    <div class="tree" style="left:730px;top:650px"></div>
+    <div class="tree" style="left:100px;top:350px"></div>
+    <div class="tree" style="left:950px;top:400px"></div>
+
+    <div id="gifts"></div>
+
+    <div id="avatar">
+     <div id="talk"><button onclick="talk()">Hablar ♡</button></div>
+     <canvas id="gabyCanvas" class="pixel-sprite" width="52" height="72" style="margin:auto"></canvas>
+     <div class="name">Gaby</div>
+    </div>
+
+    <div id="dog" style="left:700px;top:430px">
+     <div style="text-align:center">🐕</div>
+     <div class="name">Chocorramo</div>
+    </div>
+
+    <div id="player" style="left:490px;top:485px">
+     <canvas id="boyCanvas" class="pixel-sprite" width="66" height="78"></canvas>
+    </div>
+
    </div>
-   <div class="house" style="left:850px;top:150px;background:#d8ebe4">
-    <div class="chimney"></div>
-    <div class="window" style="left:84px"></div>
-   </div>
-   <div class="house" style="left:130px;top:590px;background:#ebd6ed">
-    <div class="chimney"></div>
-    <div class="window"></div>
-   </div>
-   <div class="house" style="left:850px;top:580px;background:#f7e9bd">
-    <div class="chimney"></div>
-    <div class="window" style="left:84px"></div>
-   </div>
-
-   <div class="tree" style="left:260px;top:110px"></div>
-   <div class="tree" style="left:320px;top:170px"></div>
-   <div class="tree" style="left:760px;top:110px"></div>
-   <div class="tree" style="left:800px;top:300px"></div>
-   <div class="tree" style="left:270px;top:610px"></div>
-   <div class="tree" style="left:730px;top:650px"></div>
-   <div class="tree" style="left:100px;top:350px"></div>
-   <div class="tree" style="left:950px;top:400px"></div>
-
-   <div id="gifts"></div>
-
-   <div id="avatar">
-    <div id="talk"><button onclick="talk()">Hablar ♡</button></div>
-    <canvas id="gabyCanvas" class="pixel-canvas" width="52" height="72" style="margin:auto"></canvas>
-    <div class="name">Gaby</div>
-   </div>
-
-   <div id="dog" style="left:700px;top:430px">
-    <div style="text-align:center">🐕</div>
-    <div class="name">Chocorramo</div>
-   </div>
-
-   <div id="player" style="left:490px;top:485px">
-    <canvas id="boyCanvas" class="pixel-canvas" width="64" height="78"></canvas>
-   </div>
-
   </div>
  </div>
 
@@ -347,7 +367,8 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
 
  <div id="hud">
   <div id="title">🎄 24 días para llegar a ti ♡</div>
-  <div style="display:flex;gap:6px;">
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+   <button id="zoomBtn" onclick="toggleOverview()">🔍 Ver todo</button>
    <button id="musicBtn" onclick="toggleMusic()">🎵 Música: OFF</button>
    <button id="editorBtn" onclick="openEditor()">✏️ Editor</button>
   </div>
@@ -361,7 +382,16 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
   <button id="actionBtn" onclick="interactNearest()">🎁 Abrir</button>
  </div>
 
- <div id="hint">Camina con WASD o Flechas.<br><b>Acércate a un regalo y pulsa [E] o [Abrir].</b></div>
+ <div id="hint">WASD / Flechas: caminar<br><b>[E]</b> o <b>[Abrir]</b>: abrir regalo<br>Usa <b>Ver todo</b> o arrastra el mapa</div>
+
+ <div id="mapPad">
+  <div class="m-label">🗺️ Mover mapa</div>
+  <button class="m-up" onclick="panMap(0,-90)">▲</button>
+  <button class="m-left" onclick="panMap(-90,0)">◀</button>
+  <button class="m-center" onclick="centerOnPlayer()" title="Centrar en jugador">🎯</button>
+  <button class="m-right" onclick="panMap(90,0)">▶</button>
+  <button class="m-down" onclick="panMap(0,90)">▼</button>
+ </div>
 
  <div id="dialog">
   <button class="close" onclick="closeDialog()">✖</button>
@@ -396,121 +426,99 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a463a}
 <audio id="bgMusic" loop src="https://cdn.pixabay.com/download/audio/2022/11/22/audio_feb3763eb8.mp3?filename=christmas-background-music-127390.mp3"></audio>
 
 <script>
-// Dibujo pixel-art de los avatares
-function drawPixelGrid(canvasId, scale, palette, rows){
- const canvas=document.getElementById(canvasId);
- const ctx=canvas.getContext("2d");
- ctx.clearRect(0,0,canvas.width,canvas.height);
- rows.forEach((row,y)=>{
-  for(let x=0;x<row.length;x++){
-   const ch=row[x];
-   if(ch==="."||!palette[ch])continue;
-   ctx.fillStyle=palette[ch];
-   ctx.fillRect(x*scale,y*scale,scale,scale);
-  }
+// Renderizado de avatares pixel-art detallados basados en la referencia[span_3](start_span)[span_3](end_span)
+function paintSprite(canvasId, px, rects){
+ const c = document.getElementById(canvasId);
+ const ctx = c.getContext("2d");
+ ctx.clearRect(0,0,c.width,c.height);
+ ctx.imageSmoothingEnabled = false;
+ rects.forEach(([x,y,w,h,col])=>{
+  ctx.fillStyle = col;
+  ctx.fillRect(x*px, y*px, w*px, h*px);
  });
 }
 
-// Avatar del jugador (chico rubio, ojos verdes, gorro rojo, saco navideño)
-drawPixelGrid("boyCanvas", 3, {
- "K":"#231917",
- "R":"#c82834",
- "D":"#8f1722",
- "W":"#fff9f5",
- "B":"#f5d158",
- "L":"#ffe28a",
- "P":"#f7cba8",
- "S":"#d9a582",
- "G":"#2ea84f",
- "H":"#7be092",
- "C":"#3d241c",
- "T":"#5e5552",
- "Y":"#f2b830"
-},[
- ".......KKKKKK.........",
- "......KRRRRRRK........",
- ".....KRRRRRRRRK.......",
- "....KRRRRRRRRRRK......",
- "....KDDDDDDDDDDK......",
- "....WWWWWWWWWWWWWW....",
- "...KWPPPPPPPPPPPPWK...",
- "....KBBBBBBBBBBBBK....",
- "...KBBLLLLLLLLLLBBK...",
- "...KBBBBBBBBBBBBBBK...",
- "...KBBPPPKKKKPPPKBK...",
- "...KBBPPGGGGPPGGKBK...",
- "...KBBPPHHHHPPHHKKK...",
- "...KBBPPPPPPPPPPPBK...",
- "...KBBPPPKKKKPPPBK....",
- "....KPPPPPPPPPPPPK....",
- ".....KKKKKKKKKKKK.....",
- "....KKKKKKKKKKKKKK....",
- "...KRRRRRKKKKRRRRRK...",
- "..KRRRRRRKPPKRRRRRRK..",
- ".KRRRRRRRRPPKRRRRRRRK.",
- ".KRRKRRRRRRRRRRRRKRRK.",
- ".KRRKRRRRKWWKRRRRKRRK.",
- "..KKKRRRRKWWKRRRRKKK..",
- ".KKKKRRRRKWWKRRRRKKKK.",
- "KRRRRKRRRRRRRRRRKRRRRK",
- "KRRYYKRRRRRRRRRRKYYRRK",
- "KRRRRKRRRRRRRRRRKRRRRK",
- "KRRGGKRRRRKWWKRRRRKRRK",
- "KRRRRKRRRRKWWKRRRRKRRRRK",
- "KRRRRKRRRRKWWKRRRRKRRRRK",
- ".KKKKKCCCCKKCCCCKKKKK.",
- "......KCCCKKKCCCK.....",
- "......KCCCKKKCCCK.....",
- ".....KTTTTKKKKTTTTK...",
- ".....KKKKKKKKKKKKKK..."
+// Chico rubio con ojos verdes, gorro rojo, abrigo rojo y saco navideño[span_4](start_span)[span_4](end_span)
+paintSprite("boyCanvas", 3, [
+ // Saco rojo a la izquierda
+ [1,13,6,8,"#231917"],
+ [2,14,4,6,"#b8222e"],
+ [3,13,2,2,"#7d141d"],
+ [3,15,1,1,"#59b868"],
+ [5,16,1,1,"#f2c14e"],
+ [4,18,1,1,"#59b868"],
+ // Gorro rojo y borde blanco
+ [8,1,7,1,"#231917"],
+ [7,2,9,1,"#231917"],
+ [8,2,7,1,"#c82834"],
+ [6,3,11,2,"#231917"],
+ [7,3,9,2,"#c82834"],
+ [16,4,3,3,"#231917"],
+ [17,5,2,2,"#fff9f5"],
+ [6,5,11,2,"#231917"],
+ [7,5,9,2,"#fff9f5"],
+ // Cabello rubio
+ [7,7,10,3,"#231917"],
+ [8,7,8,2,"#f5d358"],
+ [9,7,5,1,"#ffe68a"],
+ // Rostro y ojos verdes
+ [7,9,10,6,"#231917"],
+ [8,9,8,5,"#f7cba8"],
+ [9,10,2,2,"#2ea84f"],
+ [13,10,2,2,"#2ea84f"],
+ [9,10,1,1,"#8ef0a3"],
+ [13,10,1,1,"#8ef0a3"],
+ [11,12,2,1,"#d99c7c"],
+ // Chaqueta roja y franja blanca
+ [6,15,12,6,"#231917"],
+ [7,15,10,5,"#c82834"],
+ [11,15,2,5,"#fff9f5"],
+ [5,16,2,4,"#231917"],
+ [6,16,1,3,"#c82834"],
+ [17,16,2,4,"#231917"],
+ [17,16,1,3,"#c82834"],
+ // Piernas marrones y botas grises
+ [8,20,8,5,"#231917"],
+ [9,20,2,3,"#45281e"],
+ [13,20,2,3,"#45281e"],
+ [8,23,3,2,"#5e5552"],
+ [13,23,3,2,"#5e5552"]
 ]);
 
-// Avatar de Gaby (cabello castaño, ojos marrones, gorro y abrigo rosado)
-drawPixelGrid("gabyCanvas", 3, {
- "K":"#231917",
- "R":"#c94a5a",
- "L":"#f28ca3",
- "W":"#fff9f5",
- "B":"#6e3f29",
- "M":"#8f5438",
- "P":"#f7cba8",
- "S":"#d9a582",
- "E":"#5c321e",
- "A":"#94593d",
- "I":"#f59cb8",
- "J":"#f7bcd0",
- "F":"#d45d85"
-},[
- "......KKKKKK......",
- ".....KRRRRRRK.....",
- "....KRRRRRRRRK....",
- "....KLLLLLLLLK....",
- "....WWWWWWWWWW....",
- "...KBBBBBBBBBBK...",
- "...KBMMMMMMMMMBK..",
- "..KBBPPPPPPPPBBK..",
- "..KBBPPEEKKPPEEBK.",
- "..KBBPPAEKKPAEEBK.",
- "..KBBPPPPPPPPPPBBK",
- "..KBBPPPKKKKPPPBBK",
- "..KBBPPPPPPPPPPBBK",
- "..KBBKPPPPPPPPKBBK",
- "..KBBKKKKKKKKKKBBK",
- "..KBBKJJJJJJJJKBK.",
- "..KBBKIIIIIIIIKBK.",
- ".KBBKIIIIIKIIIIKBK",
- ".KBBKIIIIIKIIIIKBK",
- ".KBBKIIIIIIIIIIKBK",
- ".KBBKJJJJJJJJJJKBK",
- ".KBBKIIIIIIIIIIKBK",
- "..KKKIIIIIIIIIIKKK",
- "...KKKFFFFFFFFKKK.",
- "....KFFFFKKKKFFFFK",
- "....KFFFFKKKKFFFFK",
- ".....KIIKKKKIIK...",
- ".....KIIKKKKIIK...",
- "....KFFFK..KFFFK..",
- "....KKKKK..KKKKK.."
+// Gaby con cabello castaño largo, ojos marrones, gorro y abrigo rosado[span_5](start_span)[span_5](end_span)
+paintSprite("gabyCanvas", 3, [
+ // Gorro rosado y pompón
+ [6,1,6,1,"#231917"],
+ [5,2,8,2,"#231917"],
+ [6,2,6,2,"#c94a5a"],
+ [12,2,3,3,"#231917"],
+ [13,3,2,2,"#f49cb2"],
+ [4,4,9,2,"#231917"],
+ [5,4,7,2,"#f49cb2"],
+ // Cabello castaño largo
+ [3,6,11,13,"#231917"],
+ [4,6,9,12,"#78452d"],
+ [5,6,7,2,"#995b3d"],
+ // Rostro y ojos marrones
+ [5,8,7,6,"#231917"],
+ [6,8,5,5,"#f7cba8"],
+ [6,9,2,2,"#5c321e"],
+ [9,9,2,2,"#5c321e"],
+ [6,9,1,1,"#b87c5a"],
+ [9,9,1,1,"#b87c5a"],
+ [8,11,1,1,"#cf8d72"],
+ // Abrigo rosado
+ [4,14,9,7,"#231917"],
+ [5,14,7,6,"#f59cb8"],
+ [6,15,5,1,"#f9bfd2"],
+ [3,15,2,4,"#231917"],
+ [4,15,1,3,"#f59cb8"],
+ [12,15,2,4,"#231917"],
+ [12,15,1,3,"#f59cb8"],
+ // Piernas y botitas rosadas
+ [5,20,7,4,"#231917"],
+ [5,21,2,2,"#d95f87"],
+ [10,21,2,2,"#d95f87"]
 ]);
 
 const defaultData={
@@ -627,19 +635,106 @@ function createGifts(){
 }
 createGifts();
 
+// Cámara, vista general y desplazamiento
+const cameraEl=document.getElementById("camera");
+const gameEl=document.getElementById("game");
+let camX=0, camY=0, camScale=1, overviewMode=false;
+
+function applyCamera(){
+ cameraEl.style.transform=`translate(${camX}px, ${camY}px) scale(${camScale})`;
+}
+
+function toggleOverview(){
+ overviewMode=!overviewMode;
+ const btn=document.getElementById("zoomBtn");
+ if(overviewMode){
+  const pad=24;
+  const sx=(window.innerWidth-pad)/1100;
+  const sy=(window.innerHeight-pad)/800;
+  camScale=Math.max(0.25, Math.min(1, sx, sy));
+  camX=(window.innerWidth - 1100*camScale)/2;
+  camY=(window.innerHeight - 800*camScale)/2;
+  btn.innerText="🔍 Normal";
+  applyCamera();
+ }else{
+  camScale=1;
+  btn.innerText="🔍 Ver todo";
+  centerOnPlayer();
+ }
+}
+
+function centerOnPlayer(){
+ if(overviewMode) return;
+ camScale=1;
+ const vw=window.innerWidth;
+ const vh=window.innerHeight;
+ camX=vw/2 - (playerX+33);
+ camY=vh/2 - (playerY+39);
+ clampCamera();
+ applyCamera();
+}
+
+function panMap(dx,dy){
+ if(overviewMode){
+  overviewMode=false;
+  camScale=1;
+  document.getElementById("zoomBtn").innerText="🔍 Ver todo";
+ }
+ camX+=dx;
+ camY+=dy;
+ clampCamera();
+ applyCamera();
+}
+
+function clampCamera(){
+ const vw=window.innerWidth;
+ const vh=window.innerHeight;
+ const w=1100*camScale;
+ const h=800*camScale;
+ const minX=Math.min(20, vw - w - 20);
+ const minY=Math.min(20, vh - h - 20);
+ const maxX=Math.max(20, vw - w + 20);
+ const maxY=Math.max(20, vh - h + 20);
+ camX=Math.max(minX, Math.min(maxX, camX));
+ camY=Math.max(minY, Math.min(maxY, camY));
+}
+
+let dragging=false, dragStartX=0, dragStartY=0, camStartX=0, camStartY=0;
+gameEl.addEventListener("pointerdown",e=>{
+ if(e.target.closest("button, #dialog, #editor, #mapPad, #controls"))return;
+ dragging=true;
+ dragStartX=e.clientX;
+ dragStartY=e.clientY;
+ camStartX=camX;
+ camStartY=camY;
+});
+window.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+ camX=camStartX + (e.clientX - dragStartX);
+ camY=camStartY + (e.clientY - dragStartY);
+ clampCamera();
+ applyCamera();
+});
+window.addEventListener("pointerup",()=>{dragging=false});
+
 let playerX=490,playerY=485;
 let nearestGiftIndex=-1;
 const player=document.getElementById("player");
 
 function move(dx,dy){
- playerX=Math.max(20,Math.min(1020,playerX+dx*18));
- playerY=Math.max(20,Math.min(720,playerY+dy*18));
+ if(dx<0) player.classList.add("flip");
+ if(dx>0) player.classList.remove("flip");
+
+ playerX=Math.max(10,Math.min(1020,playerX+dx*22));
+ playerY=Math.max(10,Math.min(715,playerY+dy*22));
  player.style.left=playerX+"px";
  player.style.top=playerY+"px";
+ if(!overviewMode) centerOnPlayer();
  checkNear();
 }
 
 window.addEventListener("keydown",e=>{
+ if(document.getElementById("editor").style.display==="block")return;
  const k=e.key.toLowerCase();
  if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
  if(k==="arrowup"||k==="w")move(0,-1);
@@ -649,9 +744,18 @@ window.addEventListener("keydown",e=>{
  if(k==="e")interactNearest();
 });
 
+window.addEventListener("resize",()=>{
+ if(overviewMode){
+  overviewMode=false;
+  toggleOverview();
+ }else{
+  centerOnPlayer();
+ }
+});
+
 function checkNear(){
  let nearest=-1,dist=Infinity;
- const centerX=playerX+32, centerY=playerY+45;
+ const centerX=playerX+33, centerY=playerY+45;
  positions.forEach((p,i)=>{
   const d=Math.hypot(centerX-(p[0]+24),centerY-(p[1]+26));
   if(d<dist){dist=d;nearest=i}
@@ -659,7 +763,7 @@ function checkNear(){
  document.querySelectorAll(".gift").forEach(g=>g.classList.remove("highlight"));
  const actionBtn=document.getElementById("actionBtn");
 
- if(dist<66){
+ if(dist<72){
   nearestGiftIndex=nearest;
   document.getElementById("gift-"+nearest).classList.add("highlight");
   actionBtn.style.display="block";
@@ -851,6 +955,8 @@ function resetData(){
   openEditor();
  }
 }
+
+centerOnPlayer();
 </script>
 </body>
 </html>
